@@ -489,7 +489,15 @@
       return fetch(url, { ...options, signal: ctrl.signal }).finally(() => clearTimeout(timer));
     }
 
-
+    // Returns a clean phone number, or "" if invalid. Same rules as the Apps Script.
+    function normalizePhone(raw) {
+      let v = String(raw || "").replace(/[\s\-().]/g, "");
+      if (v.indexOf("00") === 0) v = "+" + v.slice(2);
+      const eg = v.match(/^(?:\+?20)?0?(1[0125]\d{8})$/);
+      if (eg) return "0" + eg[1];
+      if (/^\+[1-9]\d{7,14}$/.test(v)) return v;
+      return "";
+    }
 
     const fields = {
       name: {
