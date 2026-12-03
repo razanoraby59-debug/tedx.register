@@ -154,7 +154,7 @@
       display: block; font-size: .78rem; font-weight: 800; letter-spacing: .06em;
       text-transform: uppercase; color: #333; margin-bottom: .45rem;
     }
-    input[type="text"], input[type="email"] {
+    input[type="text"], input[type="tel"] {
       width: 100%; font: inherit; font-size: 1rem; padding: .9rem 1rem; border-radius: 12px;
       border: 2px solid #dcd8d2; background: #fff; color: var(--ink);
       transition: border-color .15s, box-shadow .15s;
@@ -368,9 +368,10 @@
         </div>
 
         <div class="field">
-          <label class="lbl" for="email">Email</label>
-          <input id="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-err">
-          <p class="error" id="email-err"></p>
+          <label class="lbl" for="phone">Phone number</label>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="phone-hint phone-err" placeholder="01XXXXXXXXX">
+          <p class="hint" id="phone-hint">Egyptian mobile (01…) or an international number starting with +.</p>
+          <p class="error" id="phone-err"></p>
         </div>
 
         <button class="btn block" type="submit" id="submit">Register</button>
@@ -481,6 +482,17 @@
     }
 
     /* ============ VALIDATION ============ */
+    // Returns the cleaned number, or "" if invalid. Same rules as Code.gs.
+    // Egyptian mobiles become 01XXXXXXXXX; other countries must start with + (8-15 digits).
+    function normalizePhone(raw) {
+      let v = String(raw || "").replace(/[\s\-().]/g, "");
+      if (v.startsWith("00")) v = "+" + v.slice(2);
+      const eg = v.match(/^(?:\+?20)?0?(1[0125]\d{8})$/);
+      if (eg) return "0" + eg[1];
+      if (/^\+[1-9]\d{7,14}$/.test(v)) return v;
+      return "";
+    }
+
     const fields = {
       name: {
         el: $("name"), err: $("name-err"),
@@ -494,9 +506,9 @@
         el: $("regno"), err: $("regno-err"),
         check(v) { return /^\d{9}$/.test(v) ? "" : "Registration number must be exactly 9 digits."; }
       },
-      email: {
-        el: $("email"), err: $("email-err"),
-        check(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Please enter a valid email address."; }
+      phone: {
+        el: $("phone"), err: $("phone-err"),
+        check(v) { return normalizePhone(v) ? "" : "Please enter a valid phone number, e.g. 01012345678."; }
       }
     };
 
@@ -512,6 +524,9 @@
       field.el.addEventListener("input", () => {
         if (field.el.getAttribute("aria-invalid") === "true") validate(field);
       });
+    });
+    fields.phone.el.addEventListener("input", function () {
+      this.value = this.value.replace(/[^\d+\s\-()]/g, "");
     });
     fields.regno.el.addEventListener("input", function () {
       this.value = this.value.replace(/\D/g, "").slice(0, 9);
@@ -558,7 +573,7 @@
         action: "register",
         name: fields.name.el.value.trim(),
         registration_number: fields.regno.el.value.trim(),
-        email: fields.email.el.value.trim().toLowerCase()
+        phone: normalizePhone(fields.phone.el.value)
       };
 
       submitButton.disabled = true;
