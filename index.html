@@ -372,6 +372,7 @@
         <div class="field">
           <label class="lbl" for="regno">Registration number</label>
           <input id="regno" type="text" inputmode="numeric" autocomplete="off" maxlength="9" required aria-describedby="regno-hint regno-err">
+          <p class="hint" id="regno-hint">Not an AAST student? Enter <b>0</b>.</p>
           <p class="error" id="regno-err"></p>
         </div>
 
@@ -510,7 +511,7 @@
       },
       regno: {
         el: $("regno"), err: $("regno-err"),
-        check(v) { return /^\d{9}$/.test(v) ? "" : "Registration number must be exactly 9 digits."; }
+        check(v) { return /^(0|\d{9})$/.test(v) ? "" : "Registration number must be exactly 9 digits, or 0 if you're not an AAST student."; }
       },
       phone: {
         el: $("phone"), err: $("phone-err"),
