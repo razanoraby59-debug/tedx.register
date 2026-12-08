@@ -163,7 +163,7 @@
       display: block; font-size: .78rem; font-weight: 800; letter-spacing: .06em;
       text-transform: uppercase; color: #333; margin-bottom: .45rem;
     }
-    input[type="text"], input[type="tel"] {
+    input[type="text"], input[type="tel"], input[type="email"] {
       width: 100%; font: inherit; font-size: 1rem; padding: .9rem 1rem; border-radius: 12px;
       border: 2px solid #dcd8d2; background: #fff; color: var(--ink);
       transition: border-color .15s, box-shadow .15s;
@@ -381,6 +381,12 @@
           <p class="error" id="phone-err"></p>
         </div>
 
+        <div class="field">
+          <label class="lbl" for="email">Email address</label>
+          <input id="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-err">
+          <p class="error" id="email-err"></p>
+        </div>
+
         <button class="btn block" type="submit" id="submit">Register</button>
       </form>
     </section>
@@ -489,15 +495,14 @@
       return fetch(url, { ...options, signal: ctrl.signal }).finally(() => clearTimeout(timer));
     }
 
-    /* Returns a cleaned phone number, or "" if it isn't valid.
-       Egyptian mobiles come out as 01XXXXXXXXX; other numbers need a + country code. */
+    /* Returns a clean phone number, or "" if it isn't valid.
+       Egyptian mobiles become 01XXXXXXXXX; other countries need a + code. */
     function normalizePhone(value) {
-      let p = String(value || "").replace(/[\s\-()]/g, "");
-      if (p.startsWith("00")) p = "+" + p.slice(2);
-      if (p.startsWith("+20")) p = "0" + p.slice(3).replace(/^0/, "");
-      if (/^01[0125]\d{8}$/.test(p)) return p;
-      if (/^\+\d{8,15}$/.test(p)) return p;
-      return "";
+      let v = String(value || "").replace(/[\s\-()]/g, "");
+      if (v.startsWith("00")) v = "+" + v.slice(2);
+      const egypt = v.match(/^(?:\+?20|0)?(1[0125]\d{8})$/);
+      if (egypt) return "0" + egypt[1];
+      return /^\+(?!20)\d{8,15}$/.test(v) ? v : "";
     }
 
     const fields = {
@@ -516,6 +521,10 @@
       phone: {
         el: $("phone"), err: $("phone-err"),
         check(v) { return normalizePhone(v) ? "" : "Please enter a valid phone number, e.g. 01012345678."; }
+      },
+      email: {
+        el: $("email"), err: $("email-err"),
+        check(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Please enter a valid email address."; }
       }
     };
 
@@ -580,7 +589,8 @@
         action: "register",
         name: fields.name.el.value.trim(),
         registration_number: fields.regno.el.value.trim(),
-        phone: normalizePhone(fields.phone.el.value)
+        phone: normalizePhone(fields.phone.el.value),
+        email: fields.email.el.value.trim().toLowerCase()
       };
 
       submitButton.disabled = true;
