@@ -64,15 +64,12 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .choice label{position:relative;cursor:pointer}
 .choice input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.choice span{display:flex;align-items:center;justify-content:center;padding:.85rem 1rem;border-radius:12px;border:2px solid #dcd8d2;background:#fff;font-weight:800;transition:border-color .15s,background .15s,color .15s,box-shadow .15s}
+.choice span{display:flex;align-items:center;justify-content:center;padding:.85rem 1rem;border-radius:12px;border:2px solid #dcd8d2;background:#fff;font-weight:800;transition:border-color .15s,background .15s,color .15s,box-shadow .15s;flex-direction:column;text-align:center}
 .choice label:hover span{border-color:#bdb8b0}
 .choice input:checked+span{border-color:var(--red);background:rgba(235,0,40,.07);color:var(--red)}
 .choice input:focus-visible+span{box-shadow:0 0 0 4px rgba(235,0,40,.2)}
 .choice input:disabled+span{opacity:.6;cursor:not-allowed}
 fieldset[aria-invalid=true] .choice span{border-color:var(--rd)}
-.choice span{flex-direction:column;text-align:center}
-.choice small{display:block;font-size:.7rem;font-weight:700;color:#6c6c73}
-.choice input:checked+span small{color:var(--red)}
 .uploads{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .upload{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;aspect-ratio:8/5;padding:.5rem;overflow:hidden;cursor:pointer;border:2px dashed #cfc9c0;border-radius:12px;background:#fff;color:#6c6c73;font-size:.85rem;font-weight:700;text-align:center;transition:border-color .15s,color .15s,box-shadow .15s}
 .upload:hover{border-color:var(--red);color:var(--red)}
@@ -235,12 +232,6 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
           <p class="error" id="ids-err"></p>
         </div>
       </div>
-      <fieldset class="field" id="speaker-field" aria-describedby="speaker-err">
-        <legend class="lbl">Who are you attending for?</legend>
-        <div class="choice" id="speakers"><p class="hint" style="grid-column:1/-1">Loading speakers…</p></div>
-        <p class="error" id="speaker-err"></p>
-      </fieldset>
-
 
       <div class="field">
         <label class="lbl" for="phone">Phone number</label>
@@ -273,7 +264,6 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
         <p class="ticket-name" id="t-name"></p>
         <dl class="ticket-info">
           <div class="wide"><dt>Date</dt><dd>Tuesday, 15 December 2026</dd></div>
-          <div class="wide"><dt>Attending for</dt><dd id="t-speaker"></dd></div>
           <div><dt>Time</dt><dd>11:30 AM</dd></div>
           <div><dt>Location</dt><dd>AASTMT AbuQir</dd></div>
           <div><dt>Venue</dt><dd>VIP Restaurant</dd></div>
@@ -288,7 +278,7 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
     <div class="ticket-actions">
       <button class="btn" type="button" id="download">Save ticket</button>
       <button class="btn ghost" type="button" id="print">Print</button>
-      <a class="btn ghost wide" href="https://chat.whatsapp.com/CysEmqA07HfLkWu6Xxqxq0" target="_blank" rel="noopener noreferrer">Join the WhatsApp group</a>
+      <a class="btn ghost wide" href="https://www.instagram.com/tedxaastmt/" target="_blank" rel="noopener noreferrer">Follow our Instagram page</a>
     </div>
     <button class="again" type="button" id="again">Register someone else</button>
   </section>
@@ -309,7 +299,7 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 /* ===== CONFIG ===== */
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmoOFn-k_2GPnVvRmXbScex78fTyjo2CvJdLdAl6_DiHoFXQbNKRpzdGEFoTAlZCPN/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZaoydVsogiTTrNux5oIrmfFOSq_ryBj0cm9-fhjCzOXEzUD_1PmplpVs7PwvUi-cC/exec";
 const TIMEOUT_MS = 60000, MAX_SIDE = 1600, KEY = "tedxaastmt-crossroads-ticket";
 const EVENT = { dateShort: "Tue, 15 Dec 2026", time: "11:30 AM", location: "AASTMT AbuQir", venue: "VIP Restaurant" };
 
@@ -402,33 +392,6 @@ form.querySelectorAll('input[name="student"]').forEach((r) => r.addEventListener
   (studentValue() === "yes" ? fields.regno : fields.occupation).el.focus();
 }));
 
-/* ===== SPEAKERS ===== */
-let speakersData = [];
-function speakerValue() {
-  const c = form.querySelector('input[name="speaker"]:checked');
-  return c ? c.value : "";
-}
-function validateSpeaker() {
-  let m = "";
-  if (!speakersData.length) m = "Speakers are still loading. Please wait a moment or refresh the page.";
-  else if (!speakerValue()) m = "Please choose who you're attending for.";
-  return setError($("speaker-field"), $("speaker-err"), m);
-}
-function renderSpeakers(list) {
-  speakersData = list || [];
-  const box = $("speakers");
-  box.innerHTML = "";
-  speakersData.forEach((s) => {
-    const label = document.createElement("label"), input = document.createElement("input");
-    const span = document.createElement("span"), small = document.createElement("small");
-    input.type = "radio"; input.name = "speaker"; input.value = s.name; input.disabled = !!s.full;
-    input.addEventListener("change", validateSpeaker);
-    span.textContent = s.name;
-    small.textContent = s.full ? "Full" : (s.left <= 10 ? s.left + " left" : "Available");
-    span.appendChild(small); label.append(input, span); box.appendChild(label);
-  });
-}
-
 /* ===== ID PHOTOS ===== */
 const images = { front: "", back: "" };
 let processing = 0;
@@ -486,9 +449,12 @@ function validateIds() {
 });
 
 /* ===== QR + TICKET ===== */
+function ticketQrUrl(id) {
+  return APPS_SCRIPT_URL + "?action=checkin&id=" + encodeURIComponent(id);
+}
 function makeQr(text) {
   if (typeof qrcode !== "function") return null;
-  const q = qrcode(0, "M"); q.addData(text); q.make(); return q;
+  const q = qrcode(0, "L"); q.addData(text); q.make(); return q;
 }
 function renderQr(el, text) {
   const q = makeQr(text);
@@ -512,14 +478,12 @@ function showTicket(t, mode) {
   $("thanks-text").textContent = texts[mode] || texts.new;
   $("t-type").textContent = isStudent ? "AAST student" : "Guest";
   $("t-name").textContent = t.name;
-  $("t-speaker").textContent = t.speaker || "";
-  $("t-speaker").parentElement.hidden = !t.speaker;
   $("t-id-label").textContent = isStudent ? "Reg. number" : "Ticket type";
   $("t-id").textContent = isStudent ? t.regno : "Guest";
   $("t-phone").textContent = t.phone;
   $("t-email").textContent = t.email;
   $("t-code").textContent = t.id;
-  renderQr($("qr"), t.id);
+  renderQr($("qr"), ticketQrUrl(t.id));
   document.body.classList.add("done");
   $("thanks").focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -567,7 +531,7 @@ function drawTicket(t) {
 
   x.fillStyle = "#EB0028"; x.font = "800 24px " + BODY;
   if ("letterSpacing" in x) x.letterSpacing = "4px";
-  x.fillText((isStudent ? "AAST STUDENT" : "GUEST") + (t.speaker ? "  ·  " + t.speaker.toUpperCase() : ""), P, 530);
+  x.fillText(isStudent ? "AAST STUDENT" : "GUEST", P, 530);
   if ("letterSpacing" in x) x.letterSpacing = "0px";
   x.fillStyle = "#111";
   x.fillText(fit(x, t.name, W - 2 * P, 72, 900, DISP, 36), P, 615);
@@ -598,7 +562,7 @@ function drawTicket(t) {
 
   const box = 480, bx = (W - box) / 2, by = 1300;
   x.fillStyle = "#fff"; x.fillRect(bx, by, box, box);
-  const q = makeQr(t.id);
+  const q = makeQr(ticketQrUrl(t.id));
   if (q) {
     const n = q.getModuleCount(), cell = Math.floor((box - 48) / n);
     const ox = bx + (box - cell * n) / 2, oy = by + (box - cell * n) / 2;
@@ -656,7 +620,6 @@ form.addEventListener("submit", async (e) => {
     [validate(fields.regno), fields.regno.el],
     [validate(fields.occupation), fields.occupation.el],
     [validateIds(), $("id-front")],
-    [validateSpeaker(), form.querySelector('input[name="speaker"]') || $("name")],
     [validate(fields.phone), fields.phone.el],
     [validate(fields.email), fields.email.el]
   ];
@@ -670,7 +633,6 @@ form.addEventListener("submit", async (e) => {
     student,
     registration_number: student === "yes" ? fields.regno.el.value.trim() : "",
     occupation: student === "no" ? fields.occupation.el.value.trim() : "",
-    speaker: speakerValue(),
     phone: normalizePhone(fields.phone.el.value),
     email: fields.email.el.value.trim().toLowerCase(),
     id_front: student === "no" ? images.front : "",
@@ -691,7 +653,6 @@ form.addEventListener("submit", async (e) => {
     });
     let result = {};
     try { result = await res.json(); } catch (err) { /* non-JSON reply */ }
-    if (result.speakers) renderSpeakers(result.speakers);
 
     if (result.ok && result.ticket) {
       saveLocal(result.ticket);
@@ -723,7 +684,6 @@ if (savedTicket && savedTicket.id) {
   try {
     const res = await fetchT(APPS_SCRIPT_URL + "?action=status", { cache: "no-store" });
     const d = await res.json();
-    if (d && d.speakers) renderSpeakers(d.speakers);
     if (d && d.registrationOpen === false) setOpen(false);
   } catch (err) {
     console.warn("Could not check registration status; assuming open.", err);
