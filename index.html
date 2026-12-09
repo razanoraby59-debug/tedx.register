@@ -873,10 +873,12 @@
       $("thanks-title").textContent = titles[mode] || titles.new;
       $("thanks-text").textContent = texts[mode] || texts.new;
 
-      $("t-type").textContent = t.regno ? "AAST student" : "Guest";
-      $("t-name").textContent = t.name;
-      $("t-id-label").textContent = t.regno ? "Reg. number" : "Ticket type";
-      $("t-id").textContent = t.regno || "Guest";
+const isStudent = t.type === "AAST student";
+
+$("t-type").textContent = isStudent ? "AAST student" : "Guest";
+$("t-name").textContent = t.name;
+$("t-id-label").textContent = isStudent ? "Reg. number" : "Ticket type";
+$("t-id").textContent = isStudent ? t.regno : "Guest";
       $("t-phone").textContent = t.phone;
       $("t-email").textContent = t.email;
       $("t-code").textContent = t.id;
@@ -947,15 +949,15 @@
 
       // name + details
       x.fillStyle = "#EB0028";
-      x.font = "800 26px " + BODY;
-      x.fillText(t.regno ? "AAST STUDENT" : "GUEST", P, 530);
+const isStudent = t.type === "AAST student";
+x.fillText(isStudent ? "AAST STUDENT" : "GUEST", P, 530);
       x.fillStyle = "#111";
       x.fillText(fit(x, t.name, W - 2 * P, 72, 900, DISPLAY, 36), P, 615);
 
       const rows = [
         [["DATE", EVENT.dateShort], ["TIME", EVENT.time]],
         [["LOCATION", EVENT.location], ["VENUE", EVENT.venue]],
-        [[t.regno ? "REG. NUMBER" : "TICKET TYPE", t.regno || "Guest"], ["PHONE", t.phone]],
+[[isStudent ? "REG. NUMBER" : "REG. NUMBER", t.regno || "0"], ["PHONE", t.phone]],
         [["EMAIL", t.email]]
       ];
       let y = 670;
