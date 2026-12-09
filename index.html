@@ -1,1147 +1,734 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Register | TEDxAASTMT CROSSROADS</title>
-  <meta name="description" content="Register for free for TEDxAASTMT CROSSROADS.">
-  <meta name="theme-color" content="#0b0b0c">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="TEDxAASTMT CROSSROADS | Free registration">
-  <meta property="og:description" content="At the Intersection of What if and What Could Be. Register for free.">
-  <meta name="twitter:card" content="summary">
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EB0028'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='38' font-weight='900' text-anchor='middle' fill='%23fff'%3Ex%3C/text%3E%3C/svg%3E">
-
-  <style>
-    :root {
-      --page: #0b0b0c;
-      --paper: #f7f5f2;
-      --ink: #111;
-      --red: #EB0028;
-      --red-deep: #b81d12;
-      --line: rgba(255, 255, 255, .12);
-      --display: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --body: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      --gutter: clamp(1.1rem, 4vw, 2.5rem);
-      --wrap: 1240px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: var(--body);
-      color: #fff;
-      line-height: 1.55;
-      background:
-        radial-gradient(60rem 38rem at 85% -10%, rgba(235, 0, 40, .30), transparent 60%),
-        radial-gradient(40rem 30rem at -10% 45%, rgba(235, 0, 40, .12), transparent 60%),
-        var(--page);
-      background-attachment: fixed;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    img { max-width: 100%; }
-    fieldset { border: 0; min-width: 0; }
-    [hidden] { display: none !important; }
-    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    .panel :focus-visible, .ticket :focus-visible { outline-color: var(--red); }
-    .red { color: var(--red); }
-
-    .wordmark {
-      font-family: var(--display);
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: -.05em;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    /* ---------- header ---------- */
-    .top { border-bottom: 1px solid var(--line); }
-    .top-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      max-width: var(--wrap); margin: 0 auto; padding: 1.1rem var(--gutter);
-    }
-    .pill {
-      display: inline-flex; align-items: center;
-      font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
-      padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 999px;
-      color: #d6d6db; background: rgba(255, 255, 255, .04);
-    }
-    .pill i {
-      width: .5rem; height: .5rem; border-radius: 50%; background: var(--red);
-      margin-right: .55rem; box-shadow: 0 0 0 4px rgba(235, 0, 40, .28);
-    }
-    .pill.closed i { background: #777; box-shadow: 0 0 0 4px rgba(255, 255, 255, .12); }
-
-    /* ---------- layout ---------- */
-    main {
-      flex: 1;
-      max-width: var(--wrap);
-      width: 100%;
-      margin: 0 auto;
-      padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) clamp(3rem, 8vw, 6rem);
-      display: grid;
-      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-      gap: clamp(1.5rem, 4vw, 3rem);
-      align-items: start;
-    }
-    main > * { min-width: 0; }
-
-    .rule {
-      height: 6px;
-      margin-bottom: clamp(1.4rem, 3vw, 2rem);
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--red) 0 84px, rgba(255, 255, 255, .2) 84px 100%);
-    }
-
-    /* ---------- hero ---------- */
-    .hero h1 {
-      font-family: var(--display);
-      font-size: clamp(2.2rem, 4vw, 4rem);
-      line-height: .96;
-      letter-spacing: -.07em;
-      white-space: nowrap;
-    }
-    .event-tagline { color: #c5c5cb; font-size: 1rem; max-width: 380px; margin-top: 1.1rem; }
-
-    .event-card {
-      margin-top: 2rem; max-width: 440px; padding: 1.3rem 1.4rem;
-      border: 1px solid rgba(255, 255, 255, .15); border-radius: 18px;
-      background: rgba(255, 255, 255, .045);
-      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    }
-    .event-card-heading {
-      display: flex; align-items: center; gap: .65rem; color: #a8a8af;
-      font-size: .68rem; font-weight: 900; letter-spacing: .19em; margin-bottom: 1.3rem;
-    }
-    .event-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px rgba(235, 0, 40, .6); }
-    .event-detail { display: flex; align-items: flex-start; gap: 1rem; }
-    .event-icon { color: var(--red); font-size: 1.6rem; line-height: 1.2; width: 25px; text-align: center; }
-    .event-detail > div { display: flex; flex-direction: column; gap: .2rem; }
-    .event-detail small { color: #92929a; font-size: .65rem; font-weight: 800; letter-spacing: .15em; }
-    .event-detail strong { font-size: .95rem; font-weight: 800; }
-    .event-detail span:not(.event-icon) { color: #b6b6bd; font-size: .85rem; }
-    .event-divider { height: 1px; background: rgba(255, 255, 255, .12); margin: 1.1rem 0; }
-
-    .perks { list-style: none; display: flex; flex-wrap: wrap; gap: .65rem; margin-top: clamp(1.6rem, 4vw, 2.4rem); }
-    .perks li {
-      display: inline-flex; align-items: center; gap: .55rem; padding: .6rem 1.05rem;
-      border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line);
-      font-size: .88rem; font-weight: 700; color: #ececf0;
-    }
-    .perks li::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: var(--red); flex: none; }
-
-    /* ---------- form panel ---------- */
-    .panel {
-      position: relative; background: var(--paper); color: var(--ink); border-radius: 24px;
-      padding: clamp(1.4rem, 2.4vw, 2.2rem);
-      box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
-      overflow: hidden;
-    }
-    .panel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--red); }
-    .panel h2 {
-      font-family: var(--display);
-      font-size: 1.75rem;
-      letter-spacing: -.045em;
-      line-height: 1.05;
-      color: var(--red);
-      padding-bottom: 12px;
-      border-bottom: 3px solid var(--red);
-      margin-bottom: 1.6rem;
-    }
-
-    .field { margin-bottom: 1.15rem; }
-    .lbl {
-      display: block; font-size: .78rem; font-weight: 800; letter-spacing: .06em;
-      text-transform: uppercase; color: #333; margin-bottom: .45rem;
-    }
-    input[type="text"], input[type="tel"], input[type="email"] {
-      width: 100%; font: inherit; font-size: 1rem; padding: .9rem 1rem; border-radius: 12px;
-      border: 2px solid #dcd8d2; background: #fff; color: var(--ink);
-      transition: border-color .15s, box-shadow .15s;
-    }
-    input:hover { border-color: #bdb8b0; }
-    input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(235, 0, 40, .16); }
-    input[aria-invalid="true"] { border-color: var(--red-deep); background: #fff6f5; }
-    input:disabled { opacity: .6; cursor: not-allowed; }
-
-    .hint { font-size: .78rem; color: #6c6c73; margin-top: .3rem; }
-    .error { font-size: .82rem; font-weight: 700; color: var(--red-deep); min-height: 1.15em; margin-top: .25rem; }
-
-    /* Yes / No choice */
-    .choice { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-    .choice label { position: relative; cursor: pointer; }
-    .choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-    .choice span {
-      display: flex; align-items: center; justify-content: center; padding: .85rem 1rem;
-      border-radius: 12px; border: 2px solid #dcd8d2; background: #fff; font-weight: 800;
-      transition: border-color .15s, background .15s, color .15s, box-shadow .15s;
-    }
-    .choice label:hover span { border-color: #bdb8b0; }
-    .choice input:checked + span { border-color: var(--red); background: rgba(235, 0, 40, .07); color: var(--red); }
-    .choice input:focus-visible + span { box-shadow: 0 0 0 4px rgba(235, 0, 40, .2); }
-    .choice input:disabled + span { opacity: .6; cursor: not-allowed; }
-    fieldset[aria-invalid="true"] .choice span { border-color: var(--red-deep); }
-
-    /* ID photo uploads */
-    .uploads { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-    .upload {
-      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: .25rem; aspect-ratio: 8 / 5; padding: .5rem; overflow: hidden; cursor: pointer;
-      border: 2px dashed #cfc9c0; border-radius: 12px; background: #fff;
-      color: #6c6c73; font-size: .85rem; font-weight: 700; text-align: center;
-      transition: border-color .15s, color .15s, box-shadow .15s;
-    }
-    .upload:hover { border-color: var(--red); color: var(--red); }
-    .upload:focus-within { border-color: var(--red); box-shadow: 0 0 0 4px rgba(235, 0, 40, .16); }
-    .upload input { position: absolute; inset: 0; z-index: 3; opacity: 0; cursor: pointer; }
-    .upload .plus { font-size: 1.6rem; line-height: 1; color: var(--red); }
-    .upload img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
-    .upload.has-img { border-style: solid; border-color: #2f9e5b; }
-    .upload.has-img::after {
-      content: attr(data-side) " ✓  Tap to change"; position: absolute; left: .4rem; right: .4rem; bottom: .4rem; z-index: 2;
-      padding: .25rem .5rem; border-radius: 8px; background: rgba(0, 0, 0, .66); color: #fff;
-      font-size: .7rem; font-weight: 800;
-    }
-    .upload.busy::before {
-      content: "Processing…"; position: absolute; inset: 0; z-index: 2; display: grid; place-items: center;
-      background: rgba(255, 255, 255, .85); color: var(--ink); font-size: .8rem;
-    }
-    .uploads[aria-invalid="true"] .upload:not(.has-img) { border-color: var(--red-deep); background: #fff6f5; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-      padding: 1rem 1.4rem; border-radius: 12px; border: 2px solid var(--red);
-      background: var(--red); color: #fff; font-weight: 800; font-size: 1rem; cursor: pointer;
-      transition: background .15s, transform .15s, border-color .15s, color .15s;
-    }
-    .btn:hover:not([disabled]) { background: var(--red-deep); border-color: var(--red-deep); }
-    .btn:active:not([disabled]) { transform: translateY(1px); }
-    .btn.block { width: 100%; margin-top: .4rem; }
-    .btn[disabled] { opacity: .55; cursor: not-allowed; }
-    .btn.ghost { background: transparent; border-color: rgba(255, 255, 255, .3); color: #fff; }
-    .btn.ghost:hover:not([disabled]) { background: rgba(255, 255, 255, .08); border-color: #fff; }
-
-    .notice {
-      display: none; margin-bottom: 1.1rem; padding: .85rem 1rem; border-radius: 12px;
-      background: #fdeceb; border: 1px solid #f3b9b5; color: var(--red-deep);
-      font-size: .9rem; font-weight: 600;
-    }
-    .notice.show { display: block; }
-
-    .saved {
-      display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap;
-      margin-bottom: 1.2rem; padding: .8rem 1rem; border-radius: 12px; background: #efeae3; border: 1px solid #e3ded5;
-      font-size: .9rem; font-weight: 600;
-    }
-    .saved button {
-      border: 0; background: none; color: var(--red); font-weight: 800; cursor: pointer;
-      text-decoration: underline; text-underline-offset: 3px;
-    }
-
-    /* ---------- ticket ---------- */
-    .thanks { display: none; grid-column: 1 / -1; }
-    .thanks:focus { outline: none; }
-    body.done .thanks { display: block; }
-    body.done .hero, body.done .panel { display: none; }
-    body.done main { grid-template-columns: 1fr; padding-top: clamp(1.2rem, 4vw, 3rem); }
-
-    .thanks-intro { text-align: center; max-width: 460px; margin: 0 auto 1.5rem; }
-    .thanks-intro h2 {
-      font-family: var(--display); font-size: clamp(1.8rem, 7vw, 2.6rem);
-      letter-spacing: -.05em; line-height: 1.05; overflow-wrap: anywhere;
-    }
-    .thanks-intro p { color: #c5c5cb; margin-top: .55rem; }
-
-    .ticket {
-      width: 100%; max-width: 420px; margin: 0 auto;
-      background: var(--paper); color: var(--ink); border-radius: 24px; overflow: hidden;
-      box-shadow: 0 48px 100px rgba(0, 0, 0, .62), 0 18px 54px rgba(235, 0, 40, .22), 0 0 0 1px rgba(255, 255, 255, .08);
-    }
-    .ticket-head {
-      position: relative; overflow: hidden; isolation: isolate; color: #fff;
-      padding: 1.25rem 1.4rem 1.4rem;
-      background: linear-gradient(155deg, #EB0028 0%, #c80022 60%, #9c001b 100%);
-    }
-    .ticket-head::after {
-      content: "x"; position: absolute; right: -1.2rem; bottom: -3.8rem; z-index: -1;
-      font-family: var(--display); font-size: 11rem; line-height: 1; color: rgba(0, 0, 0, .14);
-    }
-    .ticket-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .ticket-top .wordmark { font-size: 1.1rem; }
-    .ticket-tag {
-      font-size: .6rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
-      padding: .25rem .6rem; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px;
-    }
-    .ticket-head h3 {
-      margin-top: 1.4rem; font-family: var(--display); font-size: clamp(2rem, 10vw, 2.7rem);
-      letter-spacing: -.07em; line-height: 1;
-    }
-    .ticket-head p { margin-top: .4rem; font-size: .85rem; opacity: .9; }
-
-    .ticket-body { padding: 1.3rem 1.4rem .3rem; }
-    .ticket-eyebrow {
-      display: inline-flex; padding: .3rem .7rem; border-radius: 999px;
-      background: rgba(235, 0, 40, .075); border: 1px solid rgba(235, 0, 40, .18);
-      font-size: .62rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--red);
-    }
-    .ticket-name {
-      margin-top: .65rem; font-family: var(--display); font-size: 1.55rem;
-      letter-spacing: -.04em; line-height: 1.1; overflow-wrap: anywhere;
-    }
-    .ticket-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1.1rem; }
-    .ticket-info div { padding: .55rem .7rem; border-radius: 12px; background: #efeae3; border: 1px solid #e3ded5; min-width: 0; }
-    .ticket-info .wide { grid-column: 1 / -1; }
-    .ticket-info dt { font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #77777e; }
-    .ticket-info dd { font-weight: 800; font-size: .9rem; line-height: 1.3; overflow-wrap: anywhere; }
-
-    .ticket-tear {
-      position: relative; height: 30px; margin-top: .9rem;
-      background:
-        radial-gradient(circle at 0 50%, var(--page) 14px, transparent 15px),
-        radial-gradient(circle at 100% 50%, var(--page) 14px, transparent 15px);
-    }
-    .ticket-tear::before { content: ""; position: absolute; left: 22px; right: 22px; top: 50%; border-top: 2px dashed #d3cdc3; }
-
-    .ticket-qr { padding: .5rem 1.4rem 1.6rem; text-align: center; }
-    .qr {
-      width: min(230px, 72%); margin: 0 auto; padding: 10px; border-radius: 14px;
-      background: #fff; border: 1px solid #e3ded5; font-size: .85rem; color: #6c6c73;
-    }
-    .qr svg { display: block; width: 100%; height: auto; }
-    .ticket-code { display: block; margin-top: .8rem; font-family: var(--mono); font-weight: 800; font-size: 1.2rem; letter-spacing: .12em; }
-    .ticket-qr p { margin-top: .2rem; font-size: .8rem; color: #6c6c73; }
-
-    .ticket-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 420px; margin: 1.2rem auto 0; }
-    .ticket-actions .wide { grid-column: 1 / -1; }
-
-    .again {
-      display: block; margin: 1rem auto 0; padding: .4rem; border: 0; background: none;
-      color: #a9a9b0; font-size: .82rem; font-weight: 700; text-decoration: underline;
-      text-underline-offset: 3px; cursor: pointer;
-    }
-    .again:hover { color: #fff; }
-
-    /* ---------- footer ---------- */
-    footer { background: #060607; border-top: 1px solid var(--line); }
-    .foot-inner {
-      max-width: var(--wrap); margin: 0 auto; padding: 1.8rem var(--gutter);
-      display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; flex-wrap: wrap;
-    }
-    .socials { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; }
-    .socials a {
-      display: inline-flex; align-items: center; gap: .55rem; padding: .55rem 1rem .55rem .8rem;
-      border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04);
-      font-size: .86rem; font-weight: 700; transition: background .15s, border-color .15s, transform .15s;
-    }
-    .socials a:hover { background: var(--red); border-color: var(--red); transform: translateY(-2px); }
-    .socials svg { width: 20px; height: 20px; flex: none; }
-    .legal {
-      max-width: var(--wrap); margin: 0 auto; padding: 1.1rem var(--gutter) 1.6rem;
-      border-top: 1px solid var(--line); display: flex; justify-content: space-between;
-      gap: .3rem 2rem; flex-wrap: wrap; font-size: .78rem; color: #8a8a91;
-    }
-
-    /* ---------- responsive ---------- */
-    @media (min-width: 901px) and (max-width: 1100px) {
-      main { gap: 1.4rem; padding-left: 1.4rem; padding-right: 1.4rem; }
-      .hero h1 { font-size: clamp(2rem, 3.5vw, 2.8rem); }
-      .event-card { padding: 1rem; }
-      .panel { padding: 1.35rem; }
-    }
-    @media (max-width: 900px) {
-      main { grid-template-columns: 1fr; }
-      .hero h1 { font-size: clamp(2.8rem, 12vw, 4.5rem); white-space: normal; }
-    }
-    @media (max-width: 560px) {
-      .pill { display: none; }
-      .event-card { margin-top: 1.5rem; padding: 1.2rem; }
-      .perks { flex-wrap: nowrap; gap: .3rem; }
-      .perks li { flex: 1 1 0; min-width: 0; justify-content: center; gap: .35rem; padding: .55rem .3rem; font-size: clamp(.55rem, 2.8vw, .82rem); white-space: nowrap; }
-
-      .ticket { border-radius: 22px; }
-
-      .foot-inner { flex-direction: column; align-items: flex-start; }
-      .socials { width: 100%; flex-wrap: nowrap; gap: .4rem; }
-      .socials li { flex: 1 1 0; min-width: 0; }
-      .socials a { width: 100%; justify-content: center; gap: .35rem; padding: .55rem .25rem; font-size: clamp(.62rem, 2.8vw, .86rem); white-space: nowrap; }
-      .socials svg { width: 17px; height: 17px; }
-      .legal { flex-direction: column; gap: .4rem; }
-    }
-    @media (max-width: 360px) {
-      .ticket-info { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-    }
-
-    /* ---------- print: only the ticket ---------- */
-    @media print {
-      @page { margin: 12mm; }
-      body { background: #fff !important; }
-      .top, footer, .hero, .panel, .thanks-intro, .ticket-actions, .again { display: none !important; }
-      main { display: block !important; padding: 0 !important; }
-      .thanks { display: block !important; }
-      .ticket {
-        box-shadow: none; border: 1px solid #ccc; break-inside: avoid;
-        -webkit-print-color-adjust: exact; print-color-adjust: exact;
-      }
-      .ticket-tear { background: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | TEDxAASTMT CROSSROADS</title>
+<meta name="description" content="Register for free for TEDxAASTMT CROSSROADS.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TEDxAASTMT CROSSROADS | Free registration">
+<meta property="og:description" content="At the Intersection of What if and What Could Be. Register for free.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EB0028'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='38' font-weight='900' text-anchor='middle' fill='%23fff'%3Ex%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"TEDxAASTMT CROSSROADS","startDate":"2026-12-15T11:30:00+02:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"location":{"@type":"Place","name":"VIP Restaurant, AASTMT AbuQir","address":"AASTMT AbuQir, Alexandria, Egypt"},"organizer":{"@type":"Organization","name":"TEDxAASTMT"}}</script>
+<style>
+:root{--page:#0b0b0c;--paper:#f7f5f2;--ink:#111;--red:#EB0028;--rd:#b81d12;--line:rgba(255,255,255,.12);--disp:"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--g:clamp(1.1rem,4vw,2.5rem);--wrap:1240px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font-family:var(--body);color:#fff;line-height:1.55;background:radial-gradient(60rem 38rem at 85% -10%,rgba(235,0,40,.3),transparent 60%),radial-gradient(40rem 30rem at -10% 45%,rgba(235,0,40,.12),transparent 60%),var(--page);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%}fieldset{border:0;min-width:0}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.panel :focus-visible,.ticket :focus-visible{outline-color:var(--red)}
+.red{color:var(--red)}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:50;padding:.7rem 1rem;border-radius:10px;background:#fff;color:var(--ink);font-weight:800;transition:top .15s}
+.skip:focus{top:1rem}
+.wordmark{font-family:var(--disp);font-size:1.35rem;font-weight:900;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.top{border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;justify-content:space-between;max-width:var(--wrap);margin:0 auto;padding:1.1rem var(--g)}
+.pill{display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;color:#d6d6db;background:rgba(255,255,255,.04)}
+.pill i{width:.5rem;height:.5rem;border-radius:50%;background:var(--red);margin-right:.55rem;box-shadow:0 0 0 4px rgba(235,0,40,.28)}
+.pill.closed i{background:#777;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+main{flex:1;max-width:var(--wrap);width:100%;margin:0 auto;padding:clamp(2rem,6vw,4.5rem) var(--g) clamp(3rem,8vw,6rem);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+main>*{min-width:0}
+.rule{height:6px;margin-bottom:clamp(1.4rem,3vw,2rem);border-radius:2px;background:linear-gradient(90deg,var(--red) 0 84px,rgba(255,255,255,.2) 84px 100%)}
+.hero h1{font-family:var(--disp);font-size:clamp(2.2rem,4vw,4rem);line-height:.96;letter-spacing:-.07em;white-space:nowrap}
+.event-tagline{color:#c5c5cb;max-width:380px;margin-top:1.1rem}
+.event-card{margin-top:2rem;max-width:440px;padding:1.3rem 1.4rem;border:1px solid rgba(255,255,255,.15);border-radius:18px;background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.event-card-heading{display:flex;align-items:center;gap:.65rem;color:#a8a8af;font-size:.68rem;font-weight:900;letter-spacing:.19em;margin-bottom:1.3rem}
+.event-dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px rgba(235,0,40,.6)}
+.event-detail{display:flex;align-items:flex-start;gap:1rem}
+.event-icon{color:var(--red);font-size:1.6rem;line-height:1.2;width:25px;text-align:center}
+.event-detail>div{display:flex;flex-direction:column;gap:.2rem}
+.event-detail small{color:#92929a;font-size:.65rem;font-weight:800;letter-spacing:.15em}
+.event-detail strong{font-size:.95rem;font-weight:800}
+.event-detail span:not(.event-icon){color:#b6b6bd;font-size:.85rem}
+.event-divider{height:1px;background:rgba(255,255,255,.12);margin:1.1rem 0}
+.perks{list-style:none;display:flex;flex-wrap:wrap;gap:.65rem;margin-top:clamp(1.6rem,4vw,2.4rem)}
+.perks li{display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1.05rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:.88rem;font-weight:700;color:#ececf0}
+.perks li::before{content:"";width:.42rem;height:.42rem;border-radius:50%;background:var(--red);flex:none}
+.panel{position:relative;background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(1.4rem,2.4vw,2.2rem);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.panel::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--red)}
+.panel h2{font-family:var(--disp);font-size:1.75rem;letter-spacing:-.045em;line-height:1.05;color:var(--red);padding-bottom:12px;border-bottom:3px solid var(--red);margin-bottom:1rem}
+.panel-sub{margin-bottom:1.5rem;color:#5c5c63;font-size:.92rem}
+.field{margin-bottom:1.15rem}
+.lbl{display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#333;margin-bottom:.45rem}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:1rem;padding:.9rem 1rem;border-radius:12px;border:2px solid #dcd8d2;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+::placeholder{color:#a3a09a;opacity:1}
+input:hover{border-color:#bdb8b0}
+input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(235,0,40,.16)}
+input[aria-invalid=true]{border-color:var(--rd);background:#fff6f5}
+input:disabled{opacity:.6;cursor:not-allowed}
+.hint{font-size:.78rem;color:#6c6c73;margin-top:.3rem}
+.error{font-size:.82rem;font-weight:700;color:var(--rd);min-height:1.15em;margin-top:.25rem}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.choice label{position:relative;cursor:pointer}
+.choice input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.choice span{display:flex;align-items:center;justify-content:center;padding:.85rem 1rem;border-radius:12px;border:2px solid #dcd8d2;background:#fff;font-weight:800;transition:border-color .15s,background .15s,color .15s,box-shadow .15s}
+.choice label:hover span{border-color:#bdb8b0}
+.choice input:checked+span{border-color:var(--red);background:rgba(235,0,40,.07);color:var(--red)}
+.choice input:focus-visible+span{box-shadow:0 0 0 4px rgba(235,0,40,.2)}
+.choice input:disabled+span{opacity:.6;cursor:not-allowed}
+fieldset[aria-invalid=true] .choice span{border-color:var(--rd)}
+.choice span{flex-direction:column;text-align:center}
+.choice small{display:block;font-size:.7rem;font-weight:700;color:#6c6c73}
+.choice input:checked+span small{color:var(--red)}
+.uploads{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.upload{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;aspect-ratio:8/5;padding:.5rem;overflow:hidden;cursor:pointer;border:2px dashed #cfc9c0;border-radius:12px;background:#fff;color:#6c6c73;font-size:.85rem;font-weight:700;text-align:center;transition:border-color .15s,color .15s,box-shadow .15s}
+.upload:hover{border-color:var(--red);color:var(--red)}
+.upload:focus-within{border-color:var(--red);box-shadow:0 0 0 4px rgba(235,0,40,.16)}
+.upload input{position:absolute;inset:0;z-index:3;opacity:0;cursor:pointer}
+.upload .plus{font-size:1.6rem;line-height:1;color:var(--red)}
+.upload img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+.upload.has-img{border-style:solid;border-color:#2f9e5b}
+.upload.has-img::after{content:attr(data-side) " ✓  Tap to change";position:absolute;left:.4rem;right:.4rem;bottom:.4rem;z-index:2;padding:.25rem .5rem;border-radius:8px;background:rgba(0,0,0,.66);color:#fff;font-size:.7rem;font-weight:800}
+.upload.busy::before{content:"Processing…";position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(255,255,255,.85);color:var(--ink);font-size:.8rem}
+.uploads[aria-invalid=true] .upload:not(.has-img){border-color:var(--rd);background:#fff6f5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.4rem;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 24px rgba(235,0,40,.28);transition:background .15s,transform .15s,border-color .15s}
+.btn:hover:not([disabled]){background:var(--rd);border-color:var(--rd)}
+.btn:active:not([disabled]){transform:translateY(1px)}
+.btn.block{width:100%;margin-top:.4rem}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.3);box-shadow:none}
+.btn.ghost:hover:not([disabled]){background:rgba(255,255,255,.08);border-color:#fff}
+.btn.loading::before{content:"";width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.consent{margin-top:1rem;font-size:.76rem;line-height:1.5;color:#6c6c73;text-align:center}
+.notice{display:none;margin-bottom:1.1rem;padding:.85rem 1rem;border-radius:12px;background:#fdeceb;border:1px solid #f3b9b5;border-left:4px solid var(--rd);color:var(--rd);font-size:.9rem;font-weight:600}
+.notice.show{display:block}
+.saved{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem;padding:.8rem 1rem;border-radius:12px;background:#efeae3;border:1px solid #e3ded5;font-size:.9rem;font-weight:600}
+.saved button{border:0;background:none;color:var(--red);font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.thanks{display:none;grid-column:1/-1}
+.thanks:focus{outline:none}
+body.done .thanks{display:block}
+body.done .hero,body.done .panel{display:none}
+body.done main{grid-template-columns:1fr;padding-top:clamp(1.2rem,4vw,3rem)}
+.thanks-intro{text-align:center;max-width:460px;margin:0 auto 1.5rem}
+.thanks-intro h2{font-family:var(--disp);font-size:clamp(1.8rem,7vw,2.6rem);letter-spacing:-.05em;line-height:1.05;overflow-wrap:anywhere}
+.thanks-intro p{color:#c5c5cb;margin-top:.55rem}
+.ticket{width:100%;max-width:420px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 48px 100px rgba(0,0,0,.62),0 18px 54px rgba(235,0,40,.22),0 0 0 1px rgba(255,255,255,.08);animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.ticket-head{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:1.25rem 1.4rem 1.4rem;background:linear-gradient(155deg,#EB0028 0%,#c80022 60%,#9c001b 100%)}
+.ticket-head::after{content:"x";position:absolute;right:-1.2rem;bottom:-3.8rem;z-index:-1;font-family:var(--disp);font-size:11rem;line-height:1;color:rgba(0,0,0,.14)}
+.ticket-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.ticket-top .wordmark{font-size:1.1rem}
+.ticket-tag{font-size:.6rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:.25rem .6rem;border:1px solid rgba(255,255,255,.55);border-radius:999px}
+.ticket-head h3{margin-top:1.4rem;font-family:var(--disp);font-size:clamp(2rem,10vw,2.7rem);letter-spacing:-.07em;line-height:1}
+.ticket-head p{margin-top:.4rem;font-size:.85rem;opacity:.9}
+.ticket-body{padding:1.3rem 1.4rem .3rem}
+.ticket-eyebrow{display:inline-flex;padding:.3rem .7rem;border-radius:999px;background:rgba(235,0,40,.075);border:1px solid rgba(235,0,40,.18);font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.ticket-name{margin-top:.65rem;font-family:var(--disp);font-size:1.55rem;letter-spacing:-.04em;line-height:1.1;overflow-wrap:anywhere}
+.ticket-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:1.1rem}
+.ticket-info div{padding:.55rem .7rem;border-radius:12px;background:#efeae3;border:1px solid #e3ded5;min-width:0}
+.ticket-info .wide{grid-column:1/-1}
+.ticket-info dt{font-size:.58rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#77777e}
+.ticket-info dd{font-weight:800;font-size:.9rem;line-height:1.3;overflow-wrap:anywhere}
+.ticket-tear{position:relative;height:30px;margin-top:.9rem;background:radial-gradient(circle at 0 50%,var(--page) 14px,transparent 15px),radial-gradient(circle at 100% 50%,var(--page) 14px,transparent 15px)}
+.ticket-tear::before{content:"";position:absolute;left:22px;right:22px;top:50%;border-top:2px dashed #d3cdc3}
+.ticket-qr{padding:.5rem 1.4rem 1.6rem;text-align:center}
+.qr{width:min(230px,72%);margin:0 auto;padding:10px;border-radius:14px;background:#fff;border:1px solid #e3ded5;font-size:.85rem;color:#6c6c73}
+.qr svg{display:block;width:100%;height:auto}
+.ticket-code{display:block;margin-top:.8rem;font-family:var(--mono);font-weight:800;font-size:1.2rem;letter-spacing:.12em}
+.ticket-qr p{margin-top:.2rem;font-size:.8rem;color:#6c6c73}
+.ticket-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;max-width:420px;margin:1.2rem auto 0}
+.ticket-actions .wide{grid-column:1/-1}
+.again{display:block;margin:1rem auto 0;padding:.4rem;border:0;background:none;color:#a9a9b0;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.again:hover{color:#fff}
+footer{background:#060607;border-top:1px solid var(--line)}
+.foot-inner{max-width:var(--wrap);margin:0 auto;padding:1.8rem var(--g);display:flex;align-items:center;justify-content:space-between;gap:1.2rem 2rem;flex-wrap:wrap}
+.socials{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.socials a{display:inline-flex;align-items:center;gap:.55rem;padding:.55rem 1rem .55rem .8rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:.86rem;font-weight:700;transition:background .15s,border-color .15s,transform .15s}
+.socials a:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+.socials svg{width:20px;height:20px;flex:none}
+.legal{max-width:var(--wrap);margin:0 auto;padding:1.1rem var(--g) 1.6rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:.3rem 2rem;flex-wrap:wrap;font-size:.78rem;color:#8a8a91}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@media (min-width:901px) and (max-width:1100px){main{gap:1.4rem;padding-left:1.4rem;padding-right:1.4rem}.hero h1{font-size:clamp(2rem,3.5vw,2.8rem)}.event-card{padding:1rem}.panel{padding:1.35rem}}
+@media (max-width:900px){main{grid-template-columns:1fr}.hero h1{font-size:clamp(2.8rem,12vw,4.5rem);white-space:normal}}
+@media (max-width:560px){
+.pill{display:none}.event-card{margin-top:1.5rem;padding:1.2rem}
+.perks{flex-wrap:nowrap;gap:.3rem}
+.perks li{flex:1 1 0;min-width:0;justify-content:center;gap:.35rem;padding:.55rem .3rem;font-size:clamp(.55rem,2.8vw,.82rem);white-space:nowrap}
+.foot-inner{flex-direction:column;align-items:flex-start}
+.socials{width:100%;flex-wrap:nowrap;gap:.4rem}.socials li{flex:1 1 0;min-width:0}
+.socials a{width:100%;justify-content:center;gap:.35rem;padding:.55rem .25rem;font-size:clamp(.62rem,2.8vw,.86rem);white-space:nowrap}
+.socials svg{width:17px;height:17px}.legal{flex-direction:column;gap:.4rem}}
+@media (max-width:360px){.ticket-info{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.ticket{animation:none}}
+@media print{
+@page{margin:12mm}body{background:#fff!important}
+.top,footer,.hero,.panel,.thanks-intro,.ticket-actions,.again,.skip{display:none!important}
+main{display:block!important;padding:0!important}.thanks{display:block!important}
+.ticket{box-shadow:none;border:1px solid #ccc;break-inside:avoid;animation:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ticket-tear{background:none}}
+</style>
 </head>
-
 <body>
-  <header class="top">
-    <div class="top-inner">
-      <a class="wordmark" href="./" aria-label="TEDxAASTMT"><span class="red">TEDx</span>AASTMT</a>
-      <span class="pill" id="status-pill"><i></i><span id="status-text">Registration open</span></span>
+<a class="skip" href="#main">Skip to registration</a>
+<noscript><p style="padding:1rem;text-align:center;background:#EB0028">Please enable JavaScript to register.</p></noscript>
+
+<header class="top"><div class="top-inner">
+  <a class="wordmark" href="./" aria-label="TEDxAASTMT"><span class="red">TEDx</span>AASTMT</a>
+  <span class="pill" id="status-pill"><i></i><span id="status-text">Registration open</span></span>
+</div></header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="rule" aria-hidden="true"></div>
+    <h1 id="title">CROSS<span class="red">ROADS</span></h1>
+    <p class="event-tagline">At the Intersection of What if and What Could Be.</p>
+    <div class="event-card">
+      <div class="event-card-heading"><span class="event-dot"></span>EVENT DETAILS</div>
+      <div class="event-detail"><span class="event-icon" aria-hidden="true">◷</span><div><small>DATE &amp; TIME</small><strong>Tuesday, 15 December 2026</strong><span>11:30 AM</span></div></div>
+      <div class="event-divider"></div>
+      <div class="event-detail"><span class="event-icon" aria-hidden="true">⌖</span><div><small>LOCATION</small><strong>AASTMT AbuQir</strong><span>VIP Restaurant</span></div></div>
     </div>
-  </header>
+    <ul class="perks"><li>Free entry</li><li>Inspiring talks</li><li>Fun vibes</li></ul>
+  </section>
 
-  <main>
-    <!-- Event info -->
-    <section class="hero" aria-labelledby="title">
-      <div class="rule" aria-hidden="true"></div>
-      <h1 id="title">CROSS<span class="red">ROADS</span></h1>
-      <p class="event-tagline">At the Intersection of What if and What Could Be.</p>
+  <section class="panel" aria-labelledby="form-title">
+    <h2 id="form-title">Register now</h2>
+    <p class="panel-sub">Free entry · takes less than a minute.</p>
+    <div class="saved" id="saved" hidden><span>You already have a ticket on this device.</span><button type="button" id="show-saved">Show my ticket</button></div>
+    <div id="notice" class="notice" role="alert"></div>
 
-      <div class="event-card">
-        <div class="event-card-heading"><span class="event-dot"></span>EVENT DETAILS</div>
-        <div class="event-detail">
-          <span class="event-icon" aria-hidden="true">◷</span>
-          <div>
-            <small>DATE &amp; TIME</small>
-            <strong>Tuesday, 15 December 2026</strong>
-            <span>11:30 AM</span>
-          </div>
-        </div>
-        <div class="event-divider"></div>
-        <div class="event-detail">
-          <span class="event-icon" aria-hidden="true">⌖</span>
-          <div>
-            <small>LOCATION</small>
-            <strong>AASTMT AbuQir</strong>
-            <span>VIP Restaurant</span>
-          </div>
-        </div>
+    <form id="reg" novalidate>
+      <div class="field">
+        <label class="lbl" for="name">Full name</label>
+        <input id="name" type="text" autocomplete="name" autocapitalize="words" placeholder="e.g. Ahmed Mohamed Ali" maxlength="80" required aria-describedby="name-err">
+        <p class="error" id="name-err"></p>
       </div>
 
-      <ul class="perks">
-        <li>Free entry</li>
-        <li>Inspiring talks</li>
-        <li>Fun vibes</li>
-      </ul>
-    </section>
+      <fieldset class="field" id="student-field" aria-describedby="student-err">
+        <legend class="lbl">Are you an AAST student?</legend>
+        <div class="choice">
+          <label><input type="radio" name="student" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="student" value="no"><span>No</span></label>
+        </div>
+        <p class="error" id="student-err"></p>
+      </fieldset>
 
-    <!-- Form -->
-    <section class="panel" aria-labelledby="form-title">
-      <h2 id="form-title">Register now</h2>
-
-      <div class="saved" id="saved" hidden>
-        <span>You already have a ticket on this device.</span>
-        <button type="button" id="show-saved">Show my ticket</button>
+      <div class="field" id="student-yes" hidden>
+        <label class="lbl" for="regno">Registration number</label>
+        <input id="regno" type="text" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="9-digit registration number" aria-describedby="regno-err">
+        <p class="error" id="regno-err"></p>
       </div>
 
-      <div id="notice" class="notice" role="alert"></div>
-
-      <form id="reg" novalidate>
-        <div class="field">
-          <label class="lbl" for="name">Full name</label>
-          <input id="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-err">
-          <p class="error" id="name-err"></p>
-        </div>
-
-        <fieldset class="field" id="student-field" aria-describedby="student-err">
-          <legend class="lbl">Are you an AAST student?</legend>
-          <div class="choice">
-            <label><input type="radio" name="student" value="yes"><span>Yes</span></label>
-            <label><input type="radio" name="student" value="no"><span>No</span></label>
-          </div>
-          <p class="error" id="student-err"></p>
-        </fieldset>
-
-        <!-- AAST students -->
-        <div class="field" id="student-yes" hidden>
-          <label class="lbl" for="regno">Registration number</label>
-          <input id="regno" type="text" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="regno-err">
-          <p class="error" id="regno-err"></p>
-        </div>
-
-        <!-- Guests: ID photos -->
-        <div id="student-no" hidden>
+      <div id="student-no" hidden>
         <div class="field">
           <label class="lbl" for="occupation">What do you work as, or where did you graduate from?</label>
           <input id="occupation" type="text" maxlength="120" aria-describedby="occupation-hint occupation-err">
           <p class="hint" id="occupation-hint">e.g. Software engineer at Valeo, or Alexandria University, Faculty of Commerce</p>
           <p class="error" id="occupation-err"></p>
         </div>
-
         <div class="field">
           <span class="lbl" id="ids-label">National ID photos (front &amp; back)</span>
           <div class="uploads" id="uploads" aria-labelledby="ids-label" aria-describedby="ids-hint ids-err">
             <label class="upload" id="tile-front" data-side="Front">
               <input type="file" id="id-front" accept="image/*" aria-label="Upload the front of your ID">
-              <img id="preview-front" alt="" hidden>
-              <span class="plus" aria-hidden="true">+</span>
-              <span>Front side</span>
+              <img id="preview-front" alt="" hidden><span class="plus" aria-hidden="true">+</span><span>Front side</span>
             </label>
             <label class="upload" id="tile-back" data-side="Back">
               <input type="file" id="id-back" accept="image/*" aria-label="Upload the back of your ID">
-              <img id="preview-back" alt="" hidden>
-              <span class="plus" aria-hidden="true">+</span>
-              <span>Back side</span>
+              <img id="preview-back" alt="" hidden><span class="plus" aria-hidden="true">+</span><span>Back side</span>
             </label>
           </div>
           <p class="hint" id="ids-hint">Clear, well-lit photos. They're only used to verify you at the entrance.</p>
           <p class="error" id="ids-err"></p>
         </div>
-        </div>
+      </div>
+      <fieldset class="field" id="speaker-field" aria-describedby="speaker-err">
+        <legend class="lbl">Who are you attending for?</legend>
+        <div class="choice" id="speakers"><p class="hint" style="grid-column:1/-1">Loading speakers…</p></div>
+        <p class="error" id="speaker-err"></p>
+      </fieldset>
 
-        <div class="field">
-          <label class="lbl" for="phone">Phone number</label>
-          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="phone-err">
-          <p class="error" id="phone-err"></p>
-        </div>
 
-        <div class="field">
-          <label class="lbl" for="email">Email address</label>
-          <input id="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-err">
-          <p class="error" id="email-err"></p>
-        </div>
-
-        <button class="btn block" type="submit" id="submit">Register</button>
-      </form>
-    </section>
-
-    <!-- Ticket (shown after submit) -->
-    <section class="thanks" id="thanks" tabindex="-1" aria-live="polite">
-      <div class="thanks-intro">
-        <h2 id="thanks-title">You're in!</h2>
-        <p id="thanks-text">Save your ticket and show the QR code at the entrance.</p>
+      <div class="field">
+        <label class="lbl" for="phone">Phone number</label>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01012345678" required aria-describedby="phone-hint phone-err">
+        <p class="hint" id="phone-hint">Egyptian mobile, or international with a + country code.</p>
+        <p class="error" id="phone-err"></p>
       </div>
 
-      <article class="ticket" id="ticket" aria-label="Your ticket">
-        <header class="ticket-head">
-          <div class="ticket-top">
-            <span class="wordmark">TEDxAASTMT</span>
-            <span class="ticket-tag">Admit one</span>
-          </div>
-          <h3>CROSSROADS</h3>
-          <p>At the Intersection of What if and What Could Be.</p>
-        </header>
-
-        <div class="ticket-body">
-          <span class="ticket-eyebrow" id="t-type">AAST student</span>
-          <p class="ticket-name" id="t-name"></p>
-
-          <dl class="ticket-info">
-            <div class="wide"><dt>Date</dt><dd>Tuesday, 15 December 2026</dd></div>
-            <div><dt>Time</dt><dd>11:30 AM</dd></div>
-            <div><dt>Location</dt><dd>AASTMT AbuQir</dd></div>
-            <div><dt>Venue</dt><dd>VIP Restaurant</dd></div>
-            <div><dt id="t-id-label">Reg. number</dt><dd id="t-id"></dd></div>
-            <div><dt>Phone</dt><dd id="t-phone"></dd></div>
-            <div><dt>Email</dt><dd id="t-email"></dd></div>
-          </dl>
-        </div>
-
-        <div class="ticket-tear" aria-hidden="true"></div>
-
-        <div class="ticket-qr">
-          <div class="qr" id="qr"></div>
-          <code class="ticket-code" id="t-code"></code>
-          <p>Show this QR code at the entrance.</p>
-        </div>
-      </article>
-
-      <div class="ticket-actions">
-        <button class="btn" type="button" id="download">Save ticket</button>
-        <button class="btn ghost" type="button" id="print">Print</button>
-        <a class="btn ghost wide" href="https://chat.whatsapp.com/CysEmqA07HfLkWu6Xxqxq0" target="_blank" rel="noopener noreferrer">Join the WhatsApp group</a>
+      <div class="field">
+        <label class="lbl" for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="you@example.com" required aria-describedby="email-err">
+        <p class="error" id="email-err"></p>
       </div>
 
-      <button class="again" type="button" id="again">Register someone else</button>
-    </section>
-  </main>
+      <button class="btn block" type="submit" id="submit">Register</button>
+      <p class="consent">Your details and ID photos are used only to manage entry to this event.</p>
+    </form>
+  </section>
 
-  <footer>
-    <div class="foot-inner">
-      <a class="wordmark" href="./" aria-label="TEDxAASTMT"><span class="red">TEDx</span>AASTMT</a>
-
-      <ul class="socials">
-        <li>
-          <a href="https://www.instagram.com/tedxaastmt/" target="_blank" rel="noopener noreferrer" aria-label="TEDxAASTMT on Instagram">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/>
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
-            </svg>
-            Instagram
-          </a>
-        </li>
-        <li>
-          <a href="https://www.youtube.com/@tedxaastmt" target="_blank" rel="noopener noreferrer" aria-label="TEDxAASTMT on YouTube">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="2"/>
-              <path d="m10 9 5 3-5 3Z" fill="currentColor"/>
-            </svg>
-            YouTube
-          </a>
-        </li>
-        <li>
-          <a href="mailto:tedxaastmt26@gmail.com" aria-label="Email TEDxAASTMT">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" stroke-width="2"/>
-              <path d="m3.5 6 8.5 7 8.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Email
-          </a>
-        </li>
-      </ul>
+  <section class="thanks" id="thanks" tabindex="-1" aria-live="polite">
+    <div class="thanks-intro"><h2 id="thanks-title">You're in!</h2><p id="thanks-text">Save your ticket and show the QR code at the entrance.</p></div>
+    <article class="ticket" id="ticket" aria-label="Your ticket">
+      <header class="ticket-head">
+        <div class="ticket-top"><span class="wordmark">TEDxAASTMT</span><span class="ticket-tag">Admit one</span></div>
+        <h3>CROSSROADS</h3>
+        <p>At the Intersection of What if and What Could Be.</p>
+      </header>
+      <div class="ticket-body">
+        <span class="ticket-eyebrow" id="t-type">AAST student</span>
+        <p class="ticket-name" id="t-name"></p>
+        <dl class="ticket-info">
+          <div class="wide"><dt>Date</dt><dd>Tuesday, 15 December 2026</dd></div>
+          <div class="wide"><dt>Attending for</dt><dd id="t-speaker"></dd></div>
+          <div><dt>Time</dt><dd>11:30 AM</dd></div>
+          <div><dt>Location</dt><dd>AASTMT AbuQir</dd></div>
+          <div><dt>Venue</dt><dd>VIP Restaurant</dd></div>
+          <div><dt id="t-id-label">Reg. number</dt><dd id="t-id"></dd></div>
+          <div><dt>Phone</dt><dd id="t-phone"></dd></div>
+          <div><dt>Email</dt><dd id="t-email"></dd></div>
+        </dl>
+      </div>
+      <div class="ticket-tear" aria-hidden="true"></div>
+      <div class="ticket-qr"><div class="qr" id="qr"></div><code class="ticket-code" id="t-code"></code><p>Show this QR code at the entrance.</p></div>
+    </article>
+    <div class="ticket-actions">
+      <button class="btn" type="button" id="download">Save ticket</button>
+      <button class="btn ghost" type="button" id="print">Print</button>
+      <a class="btn ghost wide" href="https://chat.whatsapp.com/CysEmqA07HfLkWu6Xxqxq0" target="_blank" rel="noopener noreferrer">Join the WhatsApp group</a>
     </div>
+    <button class="again" type="button" id="again">Register someone else</button>
+  </section>
+</main>
 
-    <div class="legal">
-      <span>This independent TEDx event is operated under license from TED.</span>
-      <span>Made by Razan AlOraby</span>
-    </div>
-  </footer>
+<footer>
+  <div class="foot-inner">
+    <a class="wordmark" href="./" aria-label="TEDxAASTMT"><span class="red">TEDx</span>AASTMT</a>
+    <ul class="socials">
+      <li><a href="https://www.instagram.com/tedxaastmt/" target="_blank" rel="noopener noreferrer" aria-label="TEDxAASTMT on Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram</a></li>
+      <li><a href="https://www.youtube.com/@tedxaastmt" target="_blank" rel="noopener noreferrer" aria-label="TEDxAASTMT on YouTube"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="2"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg>YouTube</a></li>
+      <li><a href="mailto:tedxaastmt26@gmail.com" aria-label="Email TEDxAASTMT"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" stroke-width="2"/><path d="m3.5 6 8.5 7 8.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Email</a></li>
+    </ul>
+  </div>
+  <div class="legal"><span>This independent TEDx event is operated under license from TED.</span><span>Made by Razan AlOraby</span></div>
+</footer>
 
-  <!-- QR code generator -->
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+/* ===== CONFIG ===== */
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmoOFn-k_2GPnVvRmXbScex78fTyjo2CvJdLdAl6_DiHoFXQbNKRpzdGEFoTAlZCPN/exec";
+const TIMEOUT_MS = 60000, MAX_SIDE = 1600, KEY = "tedxaastmt-crossroads-ticket";
+const EVENT = { dateShort: "Tue, 15 Dec 2026", time: "11:30 AM", location: "AASTMT AbuQir", venue: "VIP Restaurant" };
 
-  <script>
-    /* ============ CONFIG ============ */
-    // Your Apps Script web app URL (ends in /exec)
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxizLAp6NdDOJVpZPMrd-JJE6CNYo9xVe-2UH8VJhivY8JIzIsfgC962YjGZLhwfxKsbQ/exec";
-    const TIMEOUT_MS = 60000;      // photo uploads + Apps Script cold start can take a while
-    const MAX_IMAGE_SIDE = 1600;   // ID photos are resized to this before upload
-    const STORAGE_KEY = "tedxaastmt-crossroads-ticket";
-    const EVENT = {
-      dateShort: "Tue, 15 Dec 2026",
-      time: "11:30 AM",
-      location: "AASTMT AbuQir",
-      venue: "VIP Restaurant"
-    };
+/* ===== HELPERS ===== */
+const $ = (id) => document.getElementById(id);
+const form = $("reg"), notice = $("notice"), submitBtn = $("submit");
+let current = null;
 
-    /* ============ ELEMENTS ============ */
-    const $ = (id) => document.getElementById(id);
-    const form = $("reg");
-    const notice = $("notice");
-    const submitButton = $("submit");
-    let currentTicket = null;
+function showNotice(m, quiet) {
+  notice.textContent = m || "";
+  notice.classList.toggle("show", !!m);
+  if (m && !quiet) notice.scrollIntoView({ block: "center" });
+}
+function setOpen(open) {
+  $("status-text").textContent = open ? "Registration open" : "Registration closed";
+  $("status-pill").classList.toggle("closed", !open);
+  Array.from(form.elements).forEach((el) => { el.disabled = !open; });
+  if (!open) {
+    submitBtn.classList.remove("loading");
+    submitBtn.textContent = "Registration closed";
+    showNotice("Registration is closed. Follow our Instagram for updates.", true);
+  }
+}
+function fetchT(url, opts = {}) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), TIMEOUT_MS);
+  return fetch(url, { ...opts, signal: c.signal }).finally(() => clearTimeout(t));
+}
+function toLatin(v) {
+  return String(v || "")
+    .replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
+    .replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x06F0);
+}
+/* Egyptian mobiles become 01XXXXXXXXX; other countries need a + code. "" = invalid */
+function normalizePhone(value) {
+  let v = toLatin(value).replace(/[\s\-().]/g, "");
+  if (v.startsWith("00")) v = "+" + v.slice(2);
+  const eg = v.match(/^(?:\+?20)?0?(1[0125]\d{8})$/);
+  if (eg) return "0" + eg[1];
+  return /^\+[1-9]\d{7,14}$/.test(v) ? v : "";
+}
+function studentValue() {
+  const c = form.querySelector('input[name="student"]:checked');
+  return c ? c.value : "";
+}
+function setError(el, errEl, msg) {
+  errEl.textContent = msg;
+  el.setAttribute("aria-invalid", msg ? "true" : "false");
+  return !msg;
+}
 
-    function showNotice(message) {
-      notice.textContent = message || "";
-      notice.classList.toggle("show", Boolean(message));
-    }
+/* ===== VALIDATION ===== */
+const fields = {
+  name: { el: $("name"), err: $("name-err"), check(v) {
+    if (v.length < 3) return "Name must contain at least 3 characters.";
+    return /\d/.test(v) ? "No numbers are allowed in the name." : "";
+  } },
+  regno: { el: $("regno"), err: $("regno-err"), check(v) {
+    if (studentValue() !== "yes") return "";
+    return /^\d{9}$/.test(v) ? "" : "Registration number must be exactly 9 digits.";
+  } },
+  occupation: { el: $("occupation"), err: $("occupation-err"), check(v) {
+    if (studentValue() !== "no") return "";
+    return v.length >= 2 ? "" : "Please tell us what you work as or where you graduated from.";
+  } },
+  phone: { el: $("phone"), err: $("phone-err"), check(v) {
+    return normalizePhone(v) ? "" : "Please enter a valid phone number, e.g. 01012345678.";
+  } },
+  email: { el: $("email"), err: $("email-err"), check(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Please enter a valid email address.";
+  } }
+};
+const validate = (f) => setError(f.el, f.err, f.check(f.el.value.trim()));
+const validateStudent = () => setError($("student-field"), $("student-err"), studentValue() ? "" : "Please choose Yes or No.");
 
-    function setOpen(open) {
-      $("status-text").textContent = open ? "Registration open" : "Registration closed";
-      $("status-pill").classList.toggle("closed", !open);
-      Array.from(form.elements).forEach((el) => { el.disabled = !open; });
-      if (!open) {
-        submitButton.textContent = "Registration closed";
-        showNotice("Registration is closed. Follow our Instagram for updates.");
-      }
-    }
+Object.values(fields).forEach((f) => {
+  f.el.addEventListener("blur", () => validate(f));
+  f.el.addEventListener("input", () => { if (f.el.getAttribute("aria-invalid") === "true") validate(f); });
+});
+fields.phone.el.addEventListener("input", function () { this.value = toLatin(this.value).replace(/[^\d+\s\-()]/g, ""); });
+fields.regno.el.addEventListener("input", function () { this.value = toLatin(this.value).replace(/\D/g, "").slice(0, 9); });
 
-    function fetchWithTimeout(url, options = {}) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-      return fetch(url, { ...options, signal: ctrl.signal }).finally(() => clearTimeout(timer));
-    }
+function updateSections() {
+  const v = studentValue();
+  $("student-yes").hidden = v !== "yes";
+  $("student-no").hidden = v !== "no";
+}
+form.querySelectorAll('input[name="student"]').forEach((r) => r.addEventListener("change", () => {
+  updateSections();
+  validateStudent();
+  (studentValue() === "yes" ? fields.regno : fields.occupation).el.focus();
+}));
 
-    /* Returns a clean phone number, or "" if it isn't valid.
-       Egyptian mobiles become 01XXXXXXXXX; other countries need a + code. */
-    function normalizePhone(value) {
-      let v = String(value || "").replace(/[\s\-().]/g, "");
-      if (v.startsWith("00")) v = "+" + v.slice(2);
-      const egypt = v.match(/^(?:\+?20)?0?(1[0125]\d{8})$/);
-      if (egypt) return "0" + egypt[1];
-      return /^\+[1-9]\d{7,14}$/.test(v) ? v : "";
-    }
+/* ===== SPEAKERS ===== */
+let speakersData = [];
+function speakerValue() {
+  const c = form.querySelector('input[name="speaker"]:checked');
+  return c ? c.value : "";
+}
+function validateSpeaker() {
+  let m = "";
+  if (!speakersData.length) m = "Speakers are still loading. Please wait a moment or refresh the page.";
+  else if (!speakerValue()) m = "Please choose who you're attending for.";
+  return setError($("speaker-field"), $("speaker-err"), m);
+}
+function renderSpeakers(list) {
+  speakersData = list || [];
+  const box = $("speakers");
+  box.innerHTML = "";
+  speakersData.forEach((s) => {
+    const label = document.createElement("label"), input = document.createElement("input");
+    const span = document.createElement("span"), small = document.createElement("small");
+    input.type = "radio"; input.name = "speaker"; input.value = s.name; input.disabled = !!s.full;
+    input.addEventListener("change", validateSpeaker);
+    span.textContent = s.name;
+    small.textContent = s.full ? "Full" : (s.left <= 10 ? s.left + " left" : "Available");
+    span.appendChild(small); label.append(input, span); box.appendChild(label);
+  });
+}
 
-    function studentValue() {
-      const checked = form.querySelector('input[name="student"]:checked');
-      return checked ? checked.value : "";
-    }
+/* ===== ID PHOTOS ===== */
+const images = { front: "", back: "" };
+let processing = 0;
 
-    function setError(el, errEl, message) {
-      errEl.textContent = message;
-      el.setAttribute("aria-invalid", message ? "true" : "false");
-      return !message;
-    }
+function loadImage(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+/* Resize + re-encode as JPEG so uploads stay small */
+async function compressImage(file) {
+  if (!file.type || !file.type.startsWith("image/")) throw new Error("Not an image");
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImage(url);
+    const s = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.naturalWidth * s));
+    c.height = Math.max(1, Math.round(img.naturalHeight * s));
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.82);
+  } finally { URL.revokeObjectURL(url); }
+}
+function clearImage(side) {
+  images[side] = "";
+  $("preview-" + side).hidden = true;
+  $("preview-" + side).removeAttribute("src");
+  $("tile-" + side).classList.remove("has-img");
+}
+function validateIds() {
+  let m = "";
+  if (studentValue() === "no") {
+    if (processing) m = "Your photos are still processing. Give it a second.";
+    else if (!images.front || !images.back) m = "Please add photos of the front and back of your ID.";
+  }
+  return setError($("uploads"), $("ids-err"), m);
+}
+["front", "back"].forEach((side) => {
+  const input = $("id-" + side), tile = $("tile-" + side), preview = $("preview-" + side);
+  input.addEventListener("change", async () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    processing++;
+    tile.classList.add("busy");
+    try {
+      const d = await compressImage(file);
+      images[side] = d; preview.src = d; preview.hidden = false;
+      tile.classList.add("has-img");
+      if ($("uploads").getAttribute("aria-invalid") === "true") validateIds();
+    } catch (e) {
+      clearImage(side);
+      setError($("uploads"), $("ids-err"), "We couldn't read that photo. Please try a JPG or PNG image.");
+    } finally { processing--; tile.classList.remove("busy"); input.value = ""; }
+  });
+});
 
-    /* ============ VALIDATION ============ */
-    const fields = {
-      name: {
-        el: $("name"), err: $("name-err"),
-        check(v) {
-          if (v.length < 3) return "Name must contain at least 3 characters.";
-          if (/\d/.test(v)) return "No numbers are allowed in the name.";
-          return "";
-        }
-      },
-      regno: {
-        el: $("regno"), err: $("regno-err"),
-        check(v) {
-          if (studentValue() !== "yes") return "";
-          return /^\d{9}$/.test(v) ? "" : "Registration number must be exactly 9 digits.";
-        }
-      },
-      occupation: {
-        el: $("occupation"), err: $("occupation-err"),
-        check(v) {
-          if (studentValue() !== "no") return "";
-          return v.length >= 2 ? "" : "Please tell us what you work as or where you graduated from.";
-        }
-      },
-      phone: {
-        el: $("phone"), err: $("phone-err"),
-        check(v) { return normalizePhone(v) ? "" : "Please enter a valid phone number, e.g. 01012345678."; }
-      },
-      email: {
-        el: $("email"), err: $("email-err"),
-        check(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Please enter a valid email address."; }
-      }
-    };
+/* ===== QR + TICKET ===== */
+function makeQr(text) {
+  if (typeof qrcode !== "function") return null;
+  const q = qrcode(0, "M"); q.addData(text); q.make(); return q;
+}
+function renderQr(el, text) {
+  const q = makeQr(text);
+  if (!q) { el.textContent = "The QR code couldn't load. Show the ticket code below at the entrance."; return; }
+  const n = q.getModuleCount(), m = 2, size = n + m * 2;
+  let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+  el.innerHTML = '<svg viewBox="0 0 ' + size + " " + size + '" shape-rendering="crispEdges" role="img" aria-label="Ticket QR code"><rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+}
+function showTicket(t, mode) {
+  current = t;
+  const first = String(t.name || "").trim().split(/\s+/)[0] || "";
+  const titles = { new: first ? "You're in, " + first + "!" : "You're in!", again: first ? "Welcome back, " + first + "!" : "Welcome back!", saved: "Your ticket" };
+  const texts = {
+    new: "Your spot at CROSSROADS is saved. Save this ticket and show the QR code at the entrance.",
+    again: "You're already registered, so here's your ticket again.",
+    saved: "Show the QR code at the entrance."
+  };
+  const isStudent = t.type === "AAST student";
+  $("thanks-title").textContent = titles[mode] || titles.new;
+  $("thanks-text").textContent = texts[mode] || texts.new;
+  $("t-type").textContent = isStudent ? "AAST student" : "Guest";
+  $("t-name").textContent = t.name;
+  $("t-speaker").textContent = t.speaker || "";
+  $("t-speaker").parentElement.hidden = !t.speaker;
+  $("t-id-label").textContent = isStudent ? "Reg. number" : "Ticket type";
+  $("t-id").textContent = isStudent ? t.regno : "Guest";
+  $("t-phone").textContent = t.phone;
+  $("t-email").textContent = t.email;
+  $("t-code").textContent = t.id;
+  renderQr($("qr"), t.id);
+  document.body.classList.add("done");
+  $("thanks").focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function saveLocal(t) { try { localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) {} }
+function loadLocal() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
 
-    function validate(field) {
-      return setError(field.el, field.err, field.check(field.el.value.trim()));
-    }
+/* Shrinks the font until the text fits; adds "…" if it still doesn't */
+function fit(ctx, text, maxW, size, weight, family, min) {
+  text = String(text || ""); min = min || Math.round(size * 0.6);
+  for (let s = size; s >= min; s -= 2) {
+    ctx.font = weight + " " + s + "px " + family;
+    if (ctx.measureText(text).width <= maxW) return text;
+  }
+  while (text.length > 1 && ctx.measureText(text + "…").width > maxW) text = text.slice(0, -1);
+  return text + "…";
+}
 
-    function validateStudent() {
-      return setError($("student-field"), $("student-err"), studentValue() ? "" : "Please choose Yes or No.");
-    }
+/* Draws the ticket as a 1080x1980 PNG */
+function drawTicket(t) {
+  const W = 1080, H = 1980, P = 80;
+  const DISP = '"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif';
+  const BODY = '"Helvetica Neue",Helvetica,Arial,sans-serif';
+  const MONO = "ui-monospace,Menlo,Consolas,monospace";
+  const isStudent = t.type === "AAST student";
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.textBaseline = "alphabetic";
+  x.fillStyle = "#f7f5f2"; x.fillRect(0, 0, W, H);
 
-    Object.values(fields).forEach((field) => {
-      field.el.addEventListener("blur", () => validate(field));
-      field.el.addEventListener("input", () => {
-        if (field.el.getAttribute("aria-invalid") === "true") validate(field);
-      });
+  const g = x.createLinearGradient(0, 0, W, 440);
+  g.addColorStop(0, "#EB0028"); g.addColorStop(.6, "#c80022"); g.addColorStop(1, "#9c001b");
+  x.fillStyle = g; x.fillRect(0, 0, W, 440);
+  x.save(); x.beginPath(); x.rect(0, 0, W, 440); x.clip();
+  x.fillStyle = "rgba(0,0,0,.14)"; x.font = "900 560px " + DISP; x.textAlign = "right";
+  x.fillText("x", W + 30, 640); x.restore();
+
+  x.fillStyle = "#fff"; x.textAlign = "left";
+  x.font = "900 46px " + DISP; x.fillText("TEDxAASTMT", P, 120);
+  x.textAlign = "right"; x.font = "800 26px " + BODY; x.fillText("ADMIT ONE", W - P, 116);
+  x.textAlign = "left";
+  x.fillText(fit(x, "CROSSROADS", W - 2 * P, 140, 900, DISP), P, 310);
+  x.fillStyle = "rgba(255,255,255,.88)";
+  x.fillText(fit(x, "At the Intersection of What if and What Could Be.", W - 2 * P, 32, 500, BODY), P, 380);
+
+  x.fillStyle = "#EB0028"; x.font = "800 24px " + BODY;
+  if ("letterSpacing" in x) x.letterSpacing = "4px";
+  x.fillText((isStudent ? "AAST STUDENT" : "GUEST") + (t.speaker ? "  ·  " + t.speaker.toUpperCase() : ""), P, 530);
+  if ("letterSpacing" in x) x.letterSpacing = "0px";
+  x.fillStyle = "#111";
+  x.fillText(fit(x, t.name, W - 2 * P, 72, 900, DISP, 36), P, 615);
+
+  const rows = [
+    [["DATE", EVENT.dateShort], ["TIME", EVENT.time]],
+    [["LOCATION", EVENT.location], ["VENUE", EVENT.venue]],
+    [[isStudent ? "REG. NUMBER" : "TICKET TYPE", isStudent ? t.regno : "Guest"], ["PHONE", t.phone]],
+    [["EMAIL", t.email]]
+  ];
+  let y = 670;
+  rows.forEach((row) => {
+    const gap = 28, colW = row.length === 1 ? W - 2 * P : (W - 2 * P - gap) / 2;
+    row.forEach((cell, i) => {
+      const cx = P + i * (colW + gap);
+      x.fillStyle = "#efeae3"; x.fillRect(cx, y, colW, 112);
+      x.fillStyle = "#77777e"; x.font = "800 20px " + BODY; x.fillText(cell[0], cx + 24, y + 40);
+      x.fillStyle = "#111"; x.fillText(fit(x, cell[1], colW - 48, 36, 800, BODY, 22), cx + 24, y + 88);
     });
-    fields.phone.el.addEventListener("input", function () {
-      this.value = this.value.replace(/[^\d+\s\-()]/g, "");
+    y += 132;
+  });
+
+  const tearY = 1250;
+  x.strokeStyle = "#d3cdc3"; x.lineWidth = 4; x.setLineDash([18, 14]);
+  x.beginPath(); x.moveTo(60, tearY); x.lineTo(W - 60, tearY); x.stroke(); x.setLineDash([]);
+  x.fillStyle = "#0b0b0c";
+  [0, W].forEach((cx) => { x.beginPath(); x.arc(cx, tearY, 32, 0, Math.PI * 2); x.fill(); });
+
+  const box = 480, bx = (W - box) / 2, by = 1300;
+  x.fillStyle = "#fff"; x.fillRect(bx, by, box, box);
+  const q = makeQr(t.id);
+  if (q) {
+    const n = q.getModuleCount(), cell = Math.floor((box - 48) / n);
+    const ox = bx + (box - cell * n) / 2, oy = by + (box - cell * n) / 2;
+    x.fillStyle = "#000";
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(ox + k * cell, oy + r * cell, cell, cell);
+  }
+  x.textAlign = "center"; x.fillStyle = "#111"; x.font = "800 54px " + MONO; x.fillText(t.id, W / 2, 1862);
+  x.fillStyle = "#6c6c73"; x.font = "500 28px " + BODY; x.fillText("Show this QR code at the entrance.", W / 2, 1920);
+  return c;
+}
+
+async function saveTicketImage() {
+  if (!current) return;
+  const canvas = drawTicket(current);
+  const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
+  if (!blob) return;
+  const filename = "TEDxAASTMT-ticket-" + current.id + ".png";
+  /* On phones the share sheet lets people save straight to Photos */
+  if (window.matchMedia("(pointer: coarse)").matches && typeof File === "function" && navigator.canShare) {
+    const file = new File([blob], filename, { type: "image/png" });
+    if (navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: "My CROSSROADS ticket" }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+  }
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+$("download").addEventListener("click", saveTicketImage);
+$("print").addEventListener("click", () => window.print());
+
+$("again").addEventListener("click", () => {
+  form.reset();
+  Object.values(fields).forEach((f) => setError(f.el, f.err, ""));
+  setError($("student-field"), $("student-err"), "");
+  setError($("uploads"), $("ids-err"), "");
+  clearImage("front"); clearImage("back");
+  updateSections();
+  showNotice("");
+  document.body.classList.remove("done");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  fields.name.el.focus({ preventScroll: true });
+});
+
+/* ===== SUBMIT ===== */
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (submitBtn.disabled) return;
+
+  const checks = [
+    [validate(fields.name), fields.name.el],
+    [validateStudent(), form.querySelector('input[name="student"]')],
+    [validate(fields.regno), fields.regno.el],
+    [validate(fields.occupation), fields.occupation.el],
+    [validateIds(), $("id-front")],
+    [validateSpeaker(), form.querySelector('input[name="speaker"]') || $("name")],
+    [validate(fields.phone), fields.phone.el],
+    [validate(fields.email), fields.email.el]
+  ];
+  const bad = checks.find(([ok]) => !ok);
+  if (bad) { bad[1].focus(); return; }
+
+  const student = studentValue();
+  const payload = {
+    action: "register",
+    name: fields.name.el.value.replace(/\s+/g, " ").trim(),
+    student,
+    registration_number: student === "yes" ? fields.regno.el.value.trim() : "",
+    occupation: student === "no" ? fields.occupation.el.value.trim() : "",
+    speaker: speakerValue(),
+    phone: normalizePhone(fields.phone.el.value),
+    email: fields.email.el.value.trim().toLowerCase(),
+    id_front: student === "no" ? images.front : "",
+    id_back: student === "no" ? images.back : ""
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.classList.add("loading");
+  submitBtn.textContent = student === "no" ? "Uploading photos…" : "Registering…";
+  showNotice("");
+
+  try {
+    const res = await fetchT(APPS_SCRIPT_URL, {
+      method: "POST",
+      /* text/plain keeps this a "simple" request, which Apps Script accepts from any site */
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
     });
-    fields.regno.el.addEventListener("input", function () {
-      this.value = this.value.replace(/\D/g, "").slice(0, 9);
-    });
+    let result = {};
+    try { result = await res.json(); } catch (err) { /* non-JSON reply */ }
+    if (result.speakers) renderSpeakers(result.speakers);
 
-    function updateStudentSections() {
-      const v = studentValue();
-      $("student-yes").hidden = v !== "yes";
-      $("student-no").hidden = v !== "no";
+    if (result.ok && result.ticket) {
+      saveLocal(result.ticket);
+      $("saved").hidden = true;
+      showTicket(result.ticket, result.alreadyRegistered ? "again" : "new");
+    } else if (result.closed) {
+      setOpen(false);
+      return;
+    } else {
+      showNotice(result.message || "Something went wrong. Please try again.");
     }
-    form.querySelectorAll('input[name="student"]').forEach((radio) => {
-      radio.addEventListener("change", () => {
-        updateStudentSections();
-        validateStudent();
-        if (studentValue() === "yes") fields.regno.el.focus();
-        else fields.occupation.el.focus();
-      });
-    });
+  } catch (err) {
+    console.error("Registration request error:", err);
+    /* Safe to retry: the server never registers the same person twice */
+    showNotice("We couldn't reach the server. Check your connection and press the button again. You won't be registered twice.");
+  }
+  submitBtn.disabled = false;
+  submitBtn.classList.remove("loading");
+  submitBtn.textContent = "Register";
+});
 
-    /* ============ ID PHOTOS ============ */
-    const images = { front: "", back: "" };
-    let processing = 0;
-
-    function loadImage(src) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = reject;
-        img.src = src;
-      });
-    }
-
-    // Resize + re-encode as JPEG so uploads stay small (~200–500 KB each)
-    async function compressImage(file) {
-      if (!file.type || !file.type.startsWith("image/")) throw new Error("Not an image");
-      const url = URL.createObjectURL(file);
-      try {
-        const img = await loadImage(url);
-        const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-        canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        return canvas.toDataURL("image/jpeg", 0.82);
-      } finally {
-        URL.revokeObjectURL(url);
-      }
-    }
-
-    function clearImage(side) {
-      images[side] = "";
-      $("preview-" + side).hidden = true;
-      $("preview-" + side).removeAttribute("src");
-      $("tile-" + side).classList.remove("has-img");
-    }
-
-    ["front", "back"].forEach((side) => {
-      const input = $("id-" + side);
-      const tile = $("tile-" + side);
-      const preview = $("preview-" + side);
-
-      input.addEventListener("change", async () => {
-        const file = input.files && input.files[0];
-        if (!file) return;
-        processing++;
-        tile.classList.add("busy");
-        try {
-          const dataUrl = await compressImage(file);
-          images[side] = dataUrl;
-          preview.src = dataUrl;
-          preview.hidden = false;
-          tile.classList.add("has-img");
-          if ($("uploads").getAttribute("aria-invalid") === "true") validateIds();
-        } catch (err) {
-          clearImage(side);
-          setError($("uploads"), $("ids-err"), "We couldn't read that photo. Please try a JPG or PNG image.");
-        } finally {
-          processing--;
-          tile.classList.remove("busy");
-          input.value = "";
-        }
-      });
-    });
-
-    function validateIds() {
-      let message = "";
-      if (studentValue() === "no") {
-        if (processing) message = "Your photos are still processing. Give it a second.";
-        else if (!images.front || !images.back) message = "Please add photos of the front and back of your ID.";
-      }
-      return setError($("uploads"), $("ids-err"), message);
-    }
-
-    /* ============ QR + TICKET ============ */
-    function makeQr(text) {
-      if (typeof qrcode !== "function") return null;
-      const qr = qrcode(0, "M");
-      qr.addData(text);
-      qr.make();
-      return qr;
-    }
-
-    function renderQr(el, text) {
-      const qr = makeQr(text);
-      if (!qr) {
-        el.textContent = "The QR code couldn't load. Show the ticket code below at the entrance.";
-        return;
-      }
-      const n = qr.getModuleCount(), m = 2, size = n + m * 2;
-      let d = "";
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          if (qr.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
-        }
-      }
-      el.innerHTML =
-        '<svg viewBox="0 0 ' + size + " " + size + '" shape-rendering="crispEdges" role="img" aria-label="Ticket QR code">' +
-        '<rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
-    }
-
-    function showTicket(t, mode) {
-      currentTicket = t;
-      const first = String(t.name || "").trim().split(/\s+/)[0] || "";
-      const titles = {
-        new: first ? "You're in, " + first + "!" : "You're in!",
-        again: first ? "Welcome back, " + first + "!" : "Welcome back!",
-        saved: "Your ticket"
-      };
-      const texts = {
-        new: "Your spot at CROSSROADS is saved. Save this ticket and show the QR code at the entrance.",
-        again: "You're already registered, so here's your ticket again.",
-        saved: "Show the QR code at the entrance."
-      };
-      $("thanks-title").textContent = titles[mode] || titles.new;
-      $("thanks-text").textContent = texts[mode] || texts.new;
-
-const isStudent = t.type === "AAST student";
-
-$("t-type").textContent = isStudent ? "AAST student" : "Guest";
-$("t-name").textContent = t.name;
-$("t-id-label").textContent = isStudent ? "Reg. number" : "Ticket type";
-$("t-id").textContent = isStudent ? t.regno : "Guest";
-      $("t-phone").textContent = t.phone;
-      $("t-email").textContent = t.email;
-      $("t-code").textContent = t.id;
-      renderQr($("qr"), t.id);
-
-      document.body.classList.add("done");
-      $("thanks").focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function saveTicketLocally(t) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(t)); } catch (e) { /* storage unavailable */ }
-    }
-    function loadTicketLocally() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) { return null; }
-    }
-
-    // Shrinks the font until the text fits; adds "…" if it still doesn't.
-    function fit(ctx, text, maxW, size, weight, family, min) {
-      text = String(text || "");
-      min = min || Math.round(size * 0.6);
-      for (let s = size; s >= min; s -= 2) {
-        ctx.font = weight + " " + s + "px " + family;
-        if (ctx.measureText(text).width <= maxW) return text;
-      }
-      while (text.length > 1 && ctx.measureText(text + "…").width > maxW) text = text.slice(0, -1);
-      return text + "…";
-    }
-
-    // Draws the ticket as a 1080×1980 PNG for saving to the phone
-    function drawTicket(t) {
-      const W = 1080, H = 1980, P = 80;
-      const DISPLAY = '"Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif';
-      const BODY = '"Helvetica Neue", Helvetica, Arial, sans-serif';
-      const MONO = 'ui-monospace, Menlo, Consolas, monospace';
-      const c = document.createElement("canvas");
-      c.width = W; c.height = H;
-      const x = c.getContext("2d");
-      x.textBaseline = "alphabetic";
-
-      x.fillStyle = "#f7f5f2";
-      x.fillRect(0, 0, W, H);
-
-      // red header
-      const g = x.createLinearGradient(0, 0, W, 440);
-      g.addColorStop(0, "#EB0028"); g.addColorStop(.6, "#c80022"); g.addColorStop(1, "#9c001b");
-      x.fillStyle = g;
-      x.fillRect(0, 0, W, 440);
-      x.save();
-      x.beginPath(); x.rect(0, 0, W, 440); x.clip();
-      x.fillStyle = "rgba(0,0,0,.14)";
-      x.font = "900 560px " + DISPLAY;
-      x.textAlign = "right";
-      x.fillText("x", W + 30, 640);
-      x.restore();
-
-      x.fillStyle = "#fff";
-      x.textAlign = "left";
-      x.font = "900 46px " + DISPLAY;
-      x.fillText("TEDxAASTMT", P, 120);
-      x.textAlign = "right";
-      x.font = "800 26px " + BODY;
-      x.fillText("ADMIT ONE", W - P, 116);
-      x.textAlign = "left";
-      x.fillText(fit(x, "CROSSROADS", W - 2 * P, 140, 900, DISPLAY), P, 310);
-      x.fillStyle = "rgba(255,255,255,.88)";
-      x.fillText(fit(x, "At the Intersection of What if and What Could Be.", W - 2 * P, 32, 500, BODY), P, 380);
-
-      // name + details
-      x.fillStyle = "#EB0028";
-const isStudent = t.type === "AAST student";
-x.fillText(isStudent ? "AAST STUDENT" : "GUEST", P, 530);
-      x.fillStyle = "#111";
-      x.fillText(fit(x, t.name, W - 2 * P, 72, 900, DISPLAY, 36), P, 615);
-
-      const rows = [
-        [["DATE", EVENT.dateShort], ["TIME", EVENT.time]],
-        [["LOCATION", EVENT.location], ["VENUE", EVENT.venue]],
-[[isStudent ? "REG. NUMBER" : "REG. NUMBER", t.regno || "0"], ["PHONE", t.phone]],
-        [["EMAIL", t.email]]
-      ];
-      let y = 670;
-      rows.forEach((row) => {
-        const gap = 28;
-        const colW = row.length === 1 ? W - 2 * P : (W - 2 * P - gap) / 2;
-        row.forEach((cell, i) => {
-          const cx = P + i * (colW + gap);
-          x.fillStyle = "#efeae3";
-          x.fillRect(cx, y, colW, 112);
-          x.fillStyle = "#77777e";
-          x.font = "800 20px " + BODY;
-          x.fillText(cell[0], cx + 24, y + 40);
-          x.fillStyle = "#111";
-          x.fillText(fit(x, cell[1], colW - 48, 36, 800, BODY, 22), cx + 24, y + 88);
-        });
-        y += 132;
-      });
-
-      // tear line
-      const tearY = 1250;
-      x.strokeStyle = "#d3cdc3";
-      x.lineWidth = 4;
-      x.setLineDash([18, 14]);
-      x.beginPath(); x.moveTo(60, tearY); x.lineTo(W - 60, tearY); x.stroke();
-      x.setLineDash([]);
-      x.fillStyle = "#0b0b0c";
-      [0, W].forEach((cx) => { x.beginPath(); x.arc(cx, tearY, 32, 0, Math.PI * 2); x.fill(); });
-
-      // QR
-      const box = 480, bx = (W - box) / 2, by = 1300;
-      x.fillStyle = "#fff";
-      x.fillRect(bx, by, box, box);
-      const qr = makeQr(t.id);
-      if (qr) {
-        const n = qr.getModuleCount();
-        const cell = Math.floor((box - 48) / n);
-        const ox = bx + (box - cell * n) / 2, oy = by + (box - cell * n) / 2;
-        x.fillStyle = "#000";
-        for (let r = 0; r < n; r++) {
-          for (let col = 0; col < n; col++) {
-            if (qr.isDark(r, col)) x.fillRect(ox + col * cell, oy + r * cell, cell, cell);
-          }
-        }
-      }
-
-      x.textAlign = "center";
-      x.fillStyle = "#111";
-      x.font = "800 54px " + MONO;
-      x.fillText(t.id, W / 2, 1862);
-      x.fillStyle = "#6c6c73";
-      x.font = "500 28px " + BODY;
-      x.fillText("Show this QR code at the entrance.", W / 2, 1920);
-      return c;
-    }
-
-    async function saveTicketImage() {
-      if (!currentTicket) return;
-      const canvas = drawTicket(currentTicket);
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-      if (!blob) return;
-      const filename = "TEDxAASTMT-ticket-" + currentTicket.id + ".png";
-
-      // On phones, the share sheet lets people "Save image" straight to their photos
-      const isPhone = window.matchMedia("(pointer: coarse)").matches;
-      if (isPhone && typeof File === "function" && navigator.canShare) {
-        const file = new File([blob], filename, { type: "image/png" });
-        if (navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: "My CROSSROADS ticket" });
-            return;
-          } catch (err) {
-            if (err && err.name === "AbortError") return;
-          }
-        }
-      }
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    }
-
-    $("download").addEventListener("click", saveTicketImage);
-    $("print").addEventListener("click", () => window.print());
-
-    $("again").addEventListener("click", () => {
-      form.reset();
-      Object.values(fields).forEach((f) => setError(f.el, f.err, ""));
-      setError($("student-field"), $("student-err"), "");
-      setError($("uploads"), $("ids-err"), "");
-      clearImage("front");
-      clearImage("back");
-      updateStudentSections();
-      showNotice("");
-      document.body.classList.remove("done");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      fields.name.el.focus({ preventScroll: true });
-    });
-
-    /* ============ SUBMIT ============ */
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (submitButton.disabled) return;
-
-      const checks = [
-        [validate(fields.name), fields.name.el],
-        [validateStudent(), form.querySelector('input[name="student"]')],
-        [validate(fields.regno), fields.regno.el],
-        [validate(fields.occupation), fields.occupation.el],
-        [validateIds(), $("id-front")],
-        [validate(fields.phone), fields.phone.el],
-        [validate(fields.email), fields.email.el]
-      ];
-      const firstInvalid = checks.find(([ok]) => !ok);
-      if (firstInvalid) { firstInvalid[1].focus(); return; }
-
-      const student = studentValue();
-      const payload = {
-        action: "register",
-        name: fields.name.el.value.trim(),
-        student: student,
-        registration_number: student === "yes" ? fields.regno.el.value.trim() : "",
-        occupation: student === "no" ? fields.occupation.el.value.trim() : "",
-        phone: normalizePhone(fields.phone.el.value),
-        email: fields.email.el.value.trim().toLowerCase(),
-        id_front: student === "no" ? images.front : "",
-        id_back: student === "no" ? images.back : ""
-      };
-
-      submitButton.disabled = true;
-      submitButton.textContent = student === "no" ? "Uploading photos..." : "Registering...";
-      showNotice("");
-
-      try {
-        const res = await fetchWithTimeout(APPS_SCRIPT_URL, {
-          method: "POST",
-          // text/plain keeps this a "simple" request, which Apps Script accepts from any site.
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-
-        let result = {};
-        try { result = await res.json(); } catch (e) { /* non-JSON reply */ }
-
-        if (result.ok && result.ticket) {
-          saveTicketLocally(result.ticket);
-          showTicket(result.ticket, result.alreadyRegistered ? "again" : "new");
-        } else if (result.closed) {
-          setOpen(false);
-          return;
-        } else {
-          showNotice(result.message || "Something went wrong. Please try again.");
-        }
-      } catch (err) {
-        console.error("Registration request error:", err);
-        // Safe to retry: the server never registers the same person twice.
-        showNotice("We couldn't reach the server. Check your connection and press the button again. You won't be registered twice.");
-      }
-
-      submitButton.disabled = false;
-      submitButton.textContent = "Register";
-    });
-
-    /* ============ START ============ */
-    const savedTicket = loadTicketLocally();
-    if (savedTicket && savedTicket.id) {
-      $("saved").hidden = false;
-      $("show-saved").addEventListener("click", () => showTicket(savedTicket, "saved"));
-    }
-
-    (async function init() {
-      try {
-        const res = await fetchWithTimeout(APPS_SCRIPT_URL + "?action=status", { cache: "no-store" });
-        const d = await res.json();
-        if (d && d.registrationOpen === false) setOpen(false);
-      } catch (err) {
-        console.warn("Could not check registration status; assuming open.", err);
-      }
-    })();
-  </script>
+/* ===== START ===== */
+const savedTicket = loadLocal();
+if (savedTicket && savedTicket.id) {
+  $("saved").hidden = false;
+  $("show-saved").addEventListener("click", () => showTicket(savedTicket, "saved"));
+}
+(async function init() {
+  try {
+    const res = await fetchT(APPS_SCRIPT_URL + "?action=status", { cache: "no-store" });
+    const d = await res.json();
+    if (d && d.speakers) renderSpeakers(d.speakers);
+    if (d && d.registrationOpen === false) setOpen(false);
+  } catch (err) {
+    console.warn("Could not check registration status; assuming open.", err);
+  }
+})();
+</script>
 </body>
 </html>
