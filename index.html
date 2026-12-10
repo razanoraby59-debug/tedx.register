@@ -631,6 +631,11 @@ form.addEventListener("submit", async (e) => {
     action: "register",
     name: fields.name.el.value.replace(/\s+/g, " ").trim(),
     student,
+    /* Same answer under other names, so older backend versions also understand it */
+    is_student: student,
+    isStudent: student === "yes",
+    aast_student: student,
+    type: student === "yes" ? "AAST student" : "Guest",
     registration_number: student === "yes" ? fields.regno.el.value.trim() : "",
     occupation: student === "no" ? fields.occupation.el.value.trim() : "",
     phone: normalizePhone(fields.phone.el.value),
@@ -685,6 +690,7 @@ if (savedTicket && savedTicket.id) {
     const res = await fetchT(APPS_SCRIPT_URL + "?action=status", { cache: "no-store" });
     const d = await res.json();
     if (d && d.registrationOpen === false) setOpen(false);
+    if (d && !d.version) console.warn("The live backend is an old version. Deploy a new version of Code.gs.");
   } catch (err) {
     console.warn("Could not check registration status; assuming open.", err);
   }
