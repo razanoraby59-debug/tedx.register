@@ -185,6 +185,12 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
         <p class="error" id="regno-err"></p>
       </div>
 
+      <div class="field">
+        <label class="lbl" for="branch">Branch</label>
+        <input id="branch" type="text" autocapitalize="words" placeholder="e.g. Abu Qir, Miami, Smart Village, Heliopolis" maxlength="80" required aria-describedby="branch-err">
+        <p class="error" id="branch-err"></p>
+      </div>
+
       <div class="row">
         <div class="field">
           <label class="lbl" for="college">College</label>
@@ -234,10 +240,11 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
           <div><dt>Location</dt><dd>AASTMT AbuQir</dd></div>
           <div><dt>Venue</dt><dd>VIP Restaurant</dd></div>
           <div><dt>Reg. number</dt><dd id="t-id"></dd></div>
+          <div><dt>Branch</dt><dd id="t-branch"></dd></div>
           <div><dt>College</dt><dd id="t-college"></dd></div>
           <div><dt>Department</dt><dd id="t-department"></dd></div>
           <div><dt>Phone</dt><dd id="t-phone"></dd></div>
-          <div><dt>Email</dt><dd id="t-email"></dd></div>
+          <div class="wide"><dt>Email</dt><dd id="t-email"></dd></div>
         </dl>
       </div>
       <div class="ticket-tear" aria-hidden="true"></div>
@@ -323,6 +330,9 @@ const fields = {
   regno: { el: $("regno"), err: $("regno-err"), check(v) {
     return /^\d{9}$/.test(v) ? "" : "Registration number must be exactly 9 digits.";
   } },
+  branch: { el: $("branch"), err: $("branch-err"), check(v) {
+    return v.length >= 2 ? "" : "Please enter your branch.";
+  } },
   college: { el: $("college"), err: $("college-err"), check(v) {
     return v.length >= 2 ? "" : "Please enter your college.";
   } },
@@ -378,6 +388,7 @@ function showTicket(t, mode, emailed) {
   $("thanks-text").textContent = text;
   $("t-name").textContent = t.name;
   $("t-id").textContent = t.regno;
+  $("t-branch").textContent = t.branch || "—";
   $("t-college").textContent = t.college || "—";
   $("t-department").textContent = t.department || "—";
   $("t-phone").textContent = t.phone;
@@ -438,9 +449,9 @@ function drawTicket(t) {
   const rows = [
     [["DATE", EVENT.dateShort], ["TIME", EVENT.time]],
     [["LOCATION", EVENT.location], ["VENUE", EVENT.venue]],
-    [["REG. NUMBER", t.regno], ["COLLEGE", t.college || "—"]],
-    [["DEPARTMENT", t.department || "—"], ["PHONE", t.phone]],
-    [["EMAIL", t.email]]
+    [["REG. NUMBER", t.regno], ["BRANCH", t.branch || "—"]],
+    [["COLLEGE", t.college || "—"], ["DEPARTMENT", t.department || "—"]],
+    [["PHONE", t.phone], ["EMAIL", t.email]]
   ];
   let y = 645;
   rows.forEach((row) => {
@@ -449,7 +460,7 @@ function drawTicket(t) {
       const cx = P + i * (colW + gap);
       x.fillStyle = "#efeae3"; x.fillRect(cx, y, colW, 102);
       x.fillStyle = "#77777e"; x.font = "800 19px " + BODY; x.fillText(cell[0], cx + 24, y + 36);
-      x.fillStyle = "#111"; x.fillText(fit(x, cell[1], colW - 48, 34, 800, BODY, 20), cx + 24, y + 80);
+      x.fillStyle = "#111"; x.fillText(fit(x, cell[1], colW - 48, 34, 800, BODY, 18), cx + 24, y + 80);
     });
     y += 118;
   });
@@ -514,6 +525,7 @@ form.addEventListener("submit", async (e) => {
   const checks = [
     [validate(fields.name), fields.name.el],
     [validate(fields.regno), fields.regno.el],
+    [validate(fields.branch), fields.branch.el],
     [validate(fields.college), fields.college.el],
     [validate(fields.department), fields.department.el],
     [validate(fields.phone), fields.phone.el],
@@ -527,6 +539,7 @@ form.addEventListener("submit", async (e) => {
     name: fields.name.el.value.replace(/\s+/g, " ").trim(),
     student: "yes",
     registration_number: fields.regno.el.value.trim(),
+    branch: fields.branch.el.value.replace(/\s+/g, " ").trim(),
     college: fields.college.el.value.replace(/\s+/g, " ").trim(),
     department: fields.department.el.value.replace(/\s+/g, " ").trim(),
     phone: normalizePhone(fields.phone.el.value),
@@ -549,7 +562,12 @@ form.addEventListener("submit", async (e) => {
     try { result = await res.json(); } catch (err) { /* non-JSON reply */ }
 
     if (result.ok && result.ticket) {
-      const ticket = { college: payload.college, department: payload.department, ...result.ticket };
+      const ticket = {
+        branch: payload.branch,
+        college: payload.college,
+        department: payload.department,
+        ...result.ticket
+      };
       saveLocal(ticket);
       $("saved").hidden = true;
       showTicket(ticket, result.alreadyRegistered ? "again" : "new", result.emailed);
