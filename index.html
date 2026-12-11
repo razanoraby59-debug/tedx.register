@@ -52,7 +52,6 @@ main>*{min-width:0}
 .panel h2{font-family:var(--disp);font-size:1.75rem;letter-spacing:-.045em;line-height:1.05;color:var(--red);padding-bottom:12px;border-bottom:3px solid var(--red);margin-bottom:1rem}
 .panel-sub{margin-bottom:1.5rem;color:#5c5c63;font-size:.92rem}
 .field{margin-bottom:1.15rem}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
 .lbl{display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#333;margin-bottom:.45rem}
 input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:1rem;padding:.9rem 1rem;border-radius:12px;border:2px solid #dcd8d2;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 ::placeholder{color:#a3a09a;opacity:1}
@@ -126,7 +125,6 @@ footer{background:#060607;border-top:1px solid var(--line)}
 @media (max-width:900px){main{grid-template-columns:1fr}.hero h1{font-size:clamp(2.8rem,12vw,4.5rem);white-space:normal}}
 @media (max-width:560px){
 .pill{display:none}.event-card{margin-top:1.5rem;padding:1.2rem}
-.row{grid-template-columns:1fr;gap:0}
 .perks{flex-wrap:nowrap;gap:.3rem}
 .perks li{flex:1 1 0;min-width:0;justify-content:center;gap:.35rem;padding:.55rem .3rem;font-size:clamp(.55rem,2.8vw,.82rem);white-space:nowrap}
 .foot-inner{flex-direction:column;align-items:flex-start}
@@ -191,11 +189,11 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
         <p class="error" id="branch-err"></p>
       </div>
 
-<div class="field">
-  <label class="lbl" for="college">College</label>
-  <input id="college" type="text" autocapitalize="words" placeholder="e.g. Computing & IT" maxlength="80" required aria-describedby="college-err">
-  <p class="error" id="college-err"></p>
-</div>
+      <div class="field">
+        <label class="lbl" for="college">College</label>
+        <input id="college" type="text" autocapitalize="words" placeholder="e.g. Computing &amp; IT" maxlength="80" required aria-describedby="college-err">
+        <p class="error" id="college-err"></p>
+      </div>
 
       <div class="field">
         <label class="lbl" for="phone">Phone number</label>
@@ -233,8 +231,7 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
           <div><dt>Venue</dt><dd>VIP Restaurant</dd></div>
           <div><dt>Reg. number</dt><dd id="t-id"></dd></div>
           <div><dt>Branch</dt><dd id="t-branch"></dd></div>
-          <div><dt>College</dt><dd id="t-college"></dd></div>
-          <div><dt>Department</dt><dd id="t-department"></dd></div>
+          <div class="wide"><dt>College</dt><dd id="t-college"></dd></div>
           <div><dt>Phone</dt><dd id="t-phone"></dd></div>
           <div class="wide"><dt>Email</dt><dd id="t-email"></dd></div>
         </dl>
@@ -266,7 +263,7 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 /* ===== CONFIG ===== */
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbywTKEQUtcAD-VErmCTtHVB8P0JPerV9cI4STpg28JnuQJ0nWPt1LmRgt-KR2xXBMQKhA/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbywTKEQUtcAD-VErmCTtHVB8P0JPerV9cI4STpg28JnuQJ0nWPt1LmRgt-KR2xXBMQKhA/exec"; // must match WEB_APP_URL in Code.gs
 const TIMEOUT_MS = 30000, KEY = "tedxaastmt-crossroads-ticket";
 const EVENT = { dateShort: "Tue, 15 Dec 2026", time: "11:30 AM", location: "AASTMT AbuQir", venue: "VIP Restaurant" };
 
@@ -320,16 +317,13 @@ const fields = {
     return /\d/.test(v) ? "No numbers are allowed in the name." : "";
   } },
   regno: { el: $("regno"), err: $("regno-err"), check(v) {
-    return /^\d{9}$/.test(v) ? "" : "Registration number must be exactly 9 digits.";
+    return /^\d{9}$/.test(toLatin(v)) ? "" : "Registration number must be exactly 9 digits.";
   } },
   branch: { el: $("branch"), err: $("branch-err"), check(v) {
     return v.length >= 2 ? "" : "Please enter your branch.";
   } },
   college: { el: $("college"), err: $("college-err"), check(v) {
     return v.length >= 2 ? "" : "Please enter your college.";
-  } },
-  department: { el: $("department"), err: $("department-err"), check(v) {
-    return v.length >= 2 ? "" : "Please enter your department.";
   } },
   phone: { el: $("phone"), err: $("phone-err"), check(v) {
     return normalizePhone(v) ? "" : "Please enter a valid phone number, e.g. 01012345678.";
@@ -382,7 +376,6 @@ function showTicket(t, mode, emailed) {
   $("t-id").textContent = t.regno;
   $("t-branch").textContent = t.branch || "—";
   $("t-college").textContent = t.college || "—";
-  $("t-department").textContent = t.department || "—";
   $("t-phone").textContent = t.phone;
   $("t-email").textContent = t.email;
   $("t-code").textContent = t.id;
@@ -442,7 +435,7 @@ function drawTicket(t) {
     [["DATE", EVENT.dateShort], ["TIME", EVENT.time]],
     [["LOCATION", EVENT.location], ["VENUE", EVENT.venue]],
     [["REG. NUMBER", t.regno], ["BRANCH", t.branch || "—"]],
-    [["COLLEGE", t.college || "—"], ["DEPARTMENT", t.department || "—"]],
+    [["COLLEGE", t.college || "—"]],
     [["PHONE", t.phone], ["EMAIL", t.email]]
   ];
   let y = 645;
@@ -519,7 +512,6 @@ form.addEventListener("submit", async (e) => {
     [validate(fields.regno), fields.regno.el],
     [validate(fields.branch), fields.branch.el],
     [validate(fields.college), fields.college.el],
-    [validate(fields.department), fields.department.el],
     [validate(fields.phone), fields.phone.el],
     [validate(fields.email), fields.email.el]
   ];
@@ -530,10 +522,9 @@ form.addEventListener("submit", async (e) => {
     action: "register",
     name: fields.name.el.value.replace(/\s+/g, " ").trim(),
     student: "yes",
-    registration_number: fields.regno.el.value.trim(),
+    registration_number: toLatin(fields.regno.el.value).trim(),
     branch: fields.branch.el.value.replace(/\s+/g, " ").trim(),
     college: fields.college.el.value.replace(/\s+/g, " ").trim(),
-    department: fields.department.el.value.replace(/\s+/g, " ").trim(),
     phone: normalizePhone(fields.phone.el.value),
     email: fields.email.el.value.trim().toLowerCase()
   };
@@ -557,7 +548,6 @@ form.addEventListener("submit", async (e) => {
       const ticket = {
         branch: payload.branch,
         college: payload.college,
-        department: payload.department,
         ...result.ticket
       };
       saveLocal(ticket);
@@ -592,7 +582,7 @@ if (savedTicket && savedTicket.id) {
     if (d && d.registrationOpen === false) setOpen(false);
     if (d && !d.version) console.warn("The live backend is an old version. Deploy a new version of Code.gs.");
   } catch (err) {
-    console.warn("Could not check registration status; assuming open.", err);
+    console.warn("Could not reach the backend status check.", err);
   }
 })();
 </script>
