@@ -17,7 +17,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font-family:var(--body);color:#fff;line-height:1.55;background:radial-gradient(60rem 38rem at 85% -10%,rgba(235,0,40,.3),transparent 60%),radial-gradient(40rem 30rem at -10% 45%,rgba(235,0,40,.12),transparent 60%),var(--page);background-attachment:fixed;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%}fieldset{border:0;min-width:0}[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%}[hidden]{display:none!important}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .panel :focus-visible,.ticket :focus-visible{outline-color:var(--red)}
 .red{color:var(--red)}
@@ -52,6 +52,7 @@ main>*{min-width:0}
 .panel h2{font-family:var(--disp);font-size:1.75rem;letter-spacing:-.045em;line-height:1.05;color:var(--red);padding-bottom:12px;border-bottom:3px solid var(--red);margin-bottom:1rem}
 .panel-sub{margin-bottom:1.5rem;color:#5c5c63;font-size:.92rem}
 .field{margin-bottom:1.15rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
 .lbl{display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#333;margin-bottom:.45rem}
 input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:1rem;padding:.9rem 1rem;border-radius:12px;border:2px solid #dcd8d2;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 ::placeholder{color:#a3a09a;opacity:1}
@@ -61,15 +62,6 @@ input[aria-invalid=true]{border-color:var(--rd);background:#fff6f5}
 input:disabled{opacity:.6;cursor:not-allowed}
 .hint{font-size:.78rem;color:#6c6c73;margin-top:.3rem}
 .error{font-size:.82rem;font-weight:700;color:var(--rd);min-height:1.15em;margin-top:.25rem}
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.choice label{position:relative;cursor:pointer}
-.choice input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.choice span{display:flex;align-items:center;justify-content:center;padding:.85rem 1rem;border-radius:12px;border:2px solid #dcd8d2;background:#fff;font-weight:800;transition:border-color .15s,background .15s,color .15s,box-shadow .15s;flex-direction:column;text-align:center}
-.choice label:hover span{border-color:#bdb8b0}
-.choice input:checked+span{border-color:var(--red);background:rgba(235,0,40,.07);color:var(--red)}
-.choice input:focus-visible+span{box-shadow:0 0 0 4px rgba(235,0,40,.2)}
-.choice input:disabled+span{opacity:.6;cursor:not-allowed}
-fieldset[aria-invalid=true] .choice span{border-color:var(--rd)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.4rem;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 24px rgba(235,0,40,.28);transition:background .15s,transform .15s,border-color .15s}
 .btn:hover:not([disabled]){background:var(--rd);border-color:var(--rd)}
 .btn:active:not([disabled]){transform:translateY(1px)}
@@ -119,9 +111,6 @@ body.done main{grid-template-columns:1fr;padding-top:clamp(1.2rem,4vw,3rem)}
 .btn.ig{background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4);border:0;box-shadow:none}
 .btn.ig:hover:not([disabled]){filter:brightness(1.08);background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4)}
 .btn svg{width:20px;height:20px;flex:none}
-.only-aast{margin-bottom:1.15rem;padding:1.1rem 1.2rem;border-radius:14px;background:#fdeceb;border:1px solid #f3b9b5;border-left:5px solid var(--rd);color:var(--ink)}
-.only-aast strong{display:block;font-family:var(--disp);font-size:1.15rem;letter-spacing:-.03em;color:var(--rd);margin-bottom:.3rem}
-.only-aast p{font-size:.9rem;color:#55555c}
 .again{display:block;margin:1rem auto 0;padding:.4rem;border:0;background:none;color:#a9a9b0;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .again:hover{color:#fff}
 footer{background:#060607;border-top:1px solid var(--line)}
@@ -137,6 +126,7 @@ footer{background:#060607;border-top:1px solid var(--line)}
 @media (max-width:900px){main{grid-template-columns:1fr}.hero h1{font-size:clamp(2.8rem,12vw,4.5rem);white-space:normal}}
 @media (max-width:560px){
 .pill{display:none}.event-card{margin-top:1.5rem;padding:1.2rem}
+.row{grid-template-columns:1fr;gap:0}
 .perks{flex-wrap:nowrap;gap:.3rem}
 .perks li{flex:1 1 0;min-width:0;justify-content:center;gap:.35rem;padding:.55rem .3rem;font-size:clamp(.55rem,2.8vw,.82rem);white-space:nowrap}
 .foot-inner{flex-direction:column;align-items:flex-start}
@@ -189,27 +179,26 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
         <p class="error" id="name-err"></p>
       </div>
 
-      <fieldset class="field" id="student-field" aria-describedby="student-err">
-        <legend class="lbl">Are you an AAST student?</legend>
-        <div class="choice">
-          <label><input type="radio" name="student" value="yes"><span>Yes</span></label>
-          <label><input type="radio" name="student" value="no"><span>No</span></label>
-        </div>
-        <p class="error" id="student-err"></p>
-      </fieldset>
-
-      <div class="field" id="student-yes" hidden>
+      <div class="field">
         <label class="lbl" for="regno">Registration number</label>
-        <input id="regno" type="text" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="9-digit registration number" aria-describedby="regno-err">
+        <input id="regno" type="text" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="9-digit registration number" required aria-describedby="regno-err">
         <p class="error" id="regno-err"></p>
       </div>
 
-      <div class="only-aast" id="student-no" hidden role="alert">
-        <strong>CROSSROADS is ONLY for AAST students.</strong>
-        <p>Registration is closed to everyone else. Thanks for your interest, and follow our Instagram for future events.</p>
+      <div class="row">
+        <div class="field">
+          <label class="lbl" for="college">College</label>
+          <input id="college" type="text" autocapitalize="words" placeholder="e.g. Computing & IT" maxlength="80" required aria-describedby="college-err">
+          <p class="error" id="college-err"></p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="department">Department</label>
+          <input id="department" type="text" autocapitalize="words" placeholder="e.g. Cybersecurity" maxlength="80" required aria-describedby="department-err">
+          <p class="error" id="department-err"></p>
+        </div>
       </div>
 
-      <div id="rest">
       <div class="field">
         <label class="lbl" for="phone">Phone number</label>
         <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01012345678" required aria-describedby="phone-hint phone-err">
@@ -225,7 +214,6 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
 
       <button class="btn block" type="submit" id="submit">Register</button>
       <p class="consent">Your details are used only to manage entry to this event.</p>
-      </div>
     </form>
   </section>
 
@@ -246,6 +234,8 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
           <div><dt>Location</dt><dd>AASTMT AbuQir</dd></div>
           <div><dt>Venue</dt><dd>VIP Restaurant</dd></div>
           <div><dt>Reg. number</dt><dd id="t-id"></dd></div>
+          <div><dt>College</dt><dd id="t-college"></dd></div>
+          <div><dt>Department</dt><dd id="t-department"></dd></div>
           <div><dt>Phone</dt><dd id="t-phone"></dd></div>
           <div><dt>Email</dt><dd id="t-email"></dd></div>
         </dl>
@@ -318,10 +308,6 @@ function normalizePhone(value) {
   if (eg) return "0" + eg[1];
   return /^\+[1-9]\d{7,14}$/.test(v) ? v : "";
 }
-function studentValue() {
-  const c = form.querySelector('input[name="student"]:checked');
-  return c ? c.value : "";
-}
 function setError(el, errEl, msg) {
   errEl.textContent = msg;
   el.setAttribute("aria-invalid", msg ? "true" : "false");
@@ -335,8 +321,13 @@ const fields = {
     return /\d/.test(v) ? "No numbers are allowed in the name." : "";
   } },
   regno: { el: $("regno"), err: $("regno-err"), check(v) {
-    if (studentValue() !== "yes") return "";
     return /^\d{9}$/.test(v) ? "" : "Registration number must be exactly 9 digits.";
+  } },
+  college: { el: $("college"), err: $("college-err"), check(v) {
+    return v.length >= 2 ? "" : "Please enter your college.";
+  } },
+  department: { el: $("department"), err: $("department-err"), check(v) {
+    return v.length >= 2 ? "" : "Please enter your department.";
   } },
   phone: { el: $("phone"), err: $("phone-err"), check(v) {
     return normalizePhone(v) ? "" : "Please enter a valid phone number, e.g. 01012345678.";
@@ -346,10 +337,6 @@ const fields = {
   } }
 };
 const validate = (f) => setError(f.el, f.err, f.check(f.el.value.trim()));
-const validateStudent = () => {
-  const v = studentValue();
-  return setError($("student-field"), $("student-err"), !v ? "Please choose Yes or No." : v === "no" ? "Registration is only for AAST students." : "");
-};
 
 Object.values(fields).forEach((f) => {
   f.el.addEventListener("blur", () => validate(f));
@@ -357,18 +344,6 @@ Object.values(fields).forEach((f) => {
 });
 fields.phone.el.addEventListener("input", function () { this.value = toLatin(this.value).replace(/[^\d+\s\-()]/g, ""); });
 fields.regno.el.addEventListener("input", function () { this.value = toLatin(this.value).replace(/\D/g, "").slice(0, 9); });
-
-function updateSections() {
-  const v = studentValue();
-  $("student-yes").hidden = v !== "yes";
-  $("student-no").hidden = v !== "no";
-  $("rest").hidden = v === "no";
-}
-form.querySelectorAll('input[name="student"]').forEach((r) => r.addEventListener("change", () => {
-  updateSections();
-  setError($("student-field"), $("student-err"), "");
-  if (studentValue() === "yes") fields.regno.el.focus();
-}));
 
 /* ===== QR + TICKET ===== */
 function ticketQrUrl(id) {
@@ -403,6 +378,8 @@ function showTicket(t, mode, emailed) {
   $("thanks-text").textContent = text;
   $("t-name").textContent = t.name;
   $("t-id").textContent = t.regno;
+  $("t-college").textContent = t.college || "—";
+  $("t-department").textContent = t.department || "—";
   $("t-phone").textContent = t.phone;
   $("t-email").textContent = t.email;
   $("t-code").textContent = t.id;
@@ -453,36 +430,37 @@ function drawTicket(t) {
 
   x.fillStyle = "#EB0028"; x.font = "800 24px " + BODY;
   if ("letterSpacing" in x) x.letterSpacing = "4px";
-  x.fillText("AAST STUDENT", P, 530);
+  x.fillText("AAST STUDENT", P, 515);
   if ("letterSpacing" in x) x.letterSpacing = "0px";
   x.fillStyle = "#111";
-  x.fillText(fit(x, t.name, W - 2 * P, 72, 900, DISP, 36), P, 615);
+  x.fillText(fit(x, t.name, W - 2 * P, 68, 900, DISP, 36), P, 595);
 
   const rows = [
     [["DATE", EVENT.dateShort], ["TIME", EVENT.time]],
     [["LOCATION", EVENT.location], ["VENUE", EVENT.venue]],
-    [["REG. NUMBER", t.regno], ["PHONE", t.phone]],
+    [["REG. NUMBER", t.regno], ["COLLEGE", t.college || "—"]],
+    [["DEPARTMENT", t.department || "—"], ["PHONE", t.phone]],
     [["EMAIL", t.email]]
   ];
-  let y = 670;
+  let y = 645;
   rows.forEach((row) => {
     const gap = 28, colW = row.length === 1 ? W - 2 * P : (W - 2 * P - gap) / 2;
     row.forEach((cell, i) => {
       const cx = P + i * (colW + gap);
-      x.fillStyle = "#efeae3"; x.fillRect(cx, y, colW, 112);
-      x.fillStyle = "#77777e"; x.font = "800 20px " + BODY; x.fillText(cell[0], cx + 24, y + 40);
-      x.fillStyle = "#111"; x.fillText(fit(x, cell[1], colW - 48, 36, 800, BODY, 22), cx + 24, y + 88);
+      x.fillStyle = "#efeae3"; x.fillRect(cx, y, colW, 102);
+      x.fillStyle = "#77777e"; x.font = "800 19px " + BODY; x.fillText(cell[0], cx + 24, y + 36);
+      x.fillStyle = "#111"; x.fillText(fit(x, cell[1], colW - 48, 34, 800, BODY, 20), cx + 24, y + 80);
     });
-    y += 132;
+    y += 118;
   });
 
-  const tearY = 1250;
+  const tearY = 1265;
   x.strokeStyle = "#d3cdc3"; x.lineWidth = 4; x.setLineDash([18, 14]);
   x.beginPath(); x.moveTo(60, tearY); x.lineTo(W - 60, tearY); x.stroke(); x.setLineDash([]);
   x.fillStyle = "#0b0b0c";
   [0, W].forEach((cx) => { x.beginPath(); x.arc(cx, tearY, 32, 0, Math.PI * 2); x.fill(); });
 
-  const box = 480, bx = (W - box) / 2, by = 1300;
+  const box = 470, bx = (W - box) / 2, by = 1310;
   x.fillStyle = "#fff"; x.fillRect(bx, by, box, box);
   const q = makeQr(ticketQrUrl(t.id));
   if (q) {
@@ -491,8 +469,8 @@ function drawTicket(t) {
     x.fillStyle = "#000";
     for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(ox + k * cell, oy + r * cell, cell, cell);
   }
-  x.textAlign = "center"; x.fillStyle = "#111"; x.font = "800 54px " + MONO; x.fillText(t.id, W / 2, 1862);
-  x.fillStyle = "#6c6c73"; x.font = "500 28px " + BODY; x.fillText("Show this QR code at the entrance.", W / 2, 1920);
+  x.textAlign = "center"; x.fillStyle = "#111"; x.font = "800 54px " + MONO; x.fillText(t.id, W / 2, 1855);
+  x.fillStyle = "#6c6c73"; x.font = "500 28px " + BODY; x.fillText("Show this QR code at the entrance.", W / 2, 1915);
   return c;
 }
 
@@ -522,8 +500,6 @@ $("print").addEventListener("click", () => window.print());
 $("again").addEventListener("click", () => {
   form.reset();
   Object.values(fields).forEach((f) => setError(f.el, f.err, ""));
-  setError($("student-field"), $("student-err"), "");
-  updateSections();
   showNotice("");
   document.body.classList.remove("done");
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -537,8 +513,9 @@ form.addEventListener("submit", async (e) => {
 
   const checks = [
     [validate(fields.name), fields.name.el],
-    [validateStudent(), form.querySelector('input[name="student"]')],
     [validate(fields.regno), fields.regno.el],
+    [validate(fields.college), fields.college.el],
+    [validate(fields.department), fields.department.el],
     [validate(fields.phone), fields.phone.el],
     [validate(fields.email), fields.email.el]
   ];
@@ -550,6 +527,8 @@ form.addEventListener("submit", async (e) => {
     name: fields.name.el.value.replace(/\s+/g, " ").trim(),
     student: "yes",
     registration_number: fields.regno.el.value.trim(),
+    college: fields.college.el.value.replace(/\s+/g, " ").trim(),
+    department: fields.department.el.value.replace(/\s+/g, " ").trim(),
     phone: normalizePhone(fields.phone.el.value),
     email: fields.email.el.value.trim().toLowerCase()
   };
@@ -570,9 +549,10 @@ form.addEventListener("submit", async (e) => {
     try { result = await res.json(); } catch (err) { /* non-JSON reply */ }
 
     if (result.ok && result.ticket) {
-      saveLocal(result.ticket);
+      const ticket = { college: payload.college, department: payload.department, ...result.ticket };
+      saveLocal(ticket);
       $("saved").hidden = true;
-      showTicket(result.ticket, result.alreadyRegistered ? "again" : "new", result.emailed);
+      showTicket(ticket, result.alreadyRegistered ? "again" : "new", result.emailed);
     } else if (result.closed) {
       setOpen(false);
       return;
