@@ -70,17 +70,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .choice input:focus-visible+span{box-shadow:0 0 0 4px rgba(235,0,40,.2)}
 .choice input:disabled+span{opacity:.6;cursor:not-allowed}
 fieldset[aria-invalid=true] .choice span{border-color:var(--rd)}
-.uploads{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.upload{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;aspect-ratio:8/5;padding:.5rem;overflow:hidden;cursor:pointer;border:2px dashed #cfc9c0;border-radius:12px;background:#fff;color:#6c6c73;font-size:.85rem;font-weight:700;text-align:center;transition:border-color .15s,color .15s,box-shadow .15s}
-.upload:hover{border-color:var(--red);color:var(--red)}
-.upload:focus-within{border-color:var(--red);box-shadow:0 0 0 4px rgba(235,0,40,.16)}
-.upload input{position:absolute;inset:0;z-index:3;opacity:0;cursor:pointer}
-.upload .plus{font-size:1.6rem;line-height:1;color:var(--red)}
-.upload img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
-.upload.has-img{border-style:solid;border-color:#2f9e5b}
-.upload.has-img::after{content:attr(data-side) " ✓  Tap to change";position:absolute;left:.4rem;right:.4rem;bottom:.4rem;z-index:2;padding:.25rem .5rem;border-radius:8px;background:rgba(0,0,0,.66);color:#fff;font-size:.7rem;font-weight:800}
-.upload.busy::before{content:"Processing…";position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(255,255,255,.85);color:var(--ink);font-size:.8rem}
-.uploads[aria-invalid=true] .upload:not(.has-img){border-color:var(--rd);background:#fff6f5}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.4rem;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 24px rgba(235,0,40,.28);transition:background .15s,transform .15s,border-color .15s}
 .btn:hover:not([disabled]){background:var(--rd);border-color:var(--rd)}
 .btn:active:not([disabled]){transform:translateY(1px)}
@@ -125,10 +114,14 @@ body.done main{grid-template-columns:1fr;padding-top:clamp(1.2rem,4vw,3rem)}
 .qr svg{display:block;width:100%;height:auto}
 .ticket-code{display:block;margin-top:.8rem;font-family:var(--mono);font-weight:800;font-size:1.2rem;letter-spacing:.12em}
 .ticket-qr p{margin-top:.2rem;font-size:.8rem;color:#6c6c73}
-.ticket-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;max-width:420px;margin:1.2rem auto 0}
+.ticket-actions{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;max-width:420px;margin:1.2rem auto 0}
 .ticket-actions .wide{grid-column:1/-1}
-.btn.wa{background:#25D366;border-color:#25D366;color:#06301a;box-shadow:none}
-.btn.wa:hover:not([disabled]){background:#1ebe5b;border-color:#1ebe5b}
+.btn.ig{background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4);border:0;box-shadow:none}
+.btn.ig:hover:not([disabled]){filter:brightness(1.08);background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4)}
+.btn svg{width:20px;height:20px;flex:none}
+.only-aast{margin-bottom:1.15rem;padding:1.1rem 1.2rem;border-radius:14px;background:#fdeceb;border:1px solid #f3b9b5;border-left:5px solid var(--rd);color:var(--ink)}
+.only-aast strong{display:block;font-family:var(--disp);font-size:1.15rem;letter-spacing:-.03em;color:var(--rd);margin-bottom:.3rem}
+.only-aast p{font-size:.9rem;color:#55555c}
 .again{display:block;margin:1rem auto 0;padding:.4rem;border:0;background:none;color:#a9a9b0;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .again:hover{color:#fff}
 footer{background:#060607;border-top:1px solid var(--line)}
@@ -185,7 +178,7 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
 
   <section class="panel" aria-labelledby="form-title">
     <h2 id="form-title">Register now</h2>
-    <p class="panel-sub">Free entry · takes less than a minute.</p>
+    <p class="panel-sub">Free entry for AAST students · takes less than a minute.</p>
     <div class="saved" id="saved" hidden><span>You already have a ticket on this device.</span><button type="button" id="show-saved">Show my ticket</button></div>
     <div id="notice" class="notice" role="alert"></div>
 
@@ -211,30 +204,12 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
         <p class="error" id="regno-err"></p>
       </div>
 
-      <div id="student-no" hidden>
-        <div class="field">
-          <label class="lbl" for="occupation">What do you work as, or where did you graduate from?</label>
-          <input id="occupation" type="text" maxlength="120" aria-describedby="occupation-hint occupation-err">
-          <p class="hint" id="occupation-hint">e.g. Software engineer at Valeo, or Alexandria University, Faculty of Commerce</p>
-          <p class="error" id="occupation-err"></p>
-        </div>
-        <div class="field">
-          <span class="lbl" id="ids-label">National ID photos (front &amp; back)</span>
-          <div class="uploads" id="uploads" aria-labelledby="ids-label" aria-describedby="ids-hint ids-err">
-            <label class="upload" id="tile-front" data-side="Front">
-              <input type="file" id="id-front" accept="image/*" aria-label="Upload the front of your ID">
-              <img id="preview-front" alt="" hidden><span class="plus" aria-hidden="true">+</span><span>Front side</span>
-            </label>
-            <label class="upload" id="tile-back" data-side="Back">
-              <input type="file" id="id-back" accept="image/*" aria-label="Upload the back of your ID">
-              <img id="preview-back" alt="" hidden><span class="plus" aria-hidden="true">+</span><span>Back side</span>
-            </label>
-          </div>
-          <p class="hint" id="ids-hint">Clear, well-lit photos. They're only used to verify you at the entrance.</p>
-          <p class="error" id="ids-err"></p>
-        </div>
+      <div class="only-aast" id="student-no" hidden role="alert">
+        <strong>CROSSROADS is ONLY for AAST students.</strong>
+        <p>Registration is closed to everyone else. Thanks for your interest, and follow our Instagram for future events.</p>
       </div>
 
+      <div id="rest">
       <div class="field">
         <label class="lbl" for="phone">Phone number</label>
         <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01012345678" required aria-describedby="phone-hint phone-err">
@@ -249,7 +224,8 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
       </div>
 
       <button class="btn block" type="submit" id="submit">Register</button>
-      <p class="consent">Your details and ID photos are used only to manage entry to this event.</p>
+      <p class="consent">Your details are used only to manage entry to this event.</p>
+      </div>
     </form>
   </section>
 
@@ -269,7 +245,7 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
           <div><dt>Time</dt><dd>11:30 AM</dd></div>
           <div><dt>Location</dt><dd>AASTMT AbuQir</dd></div>
           <div><dt>Venue</dt><dd>VIP Restaurant</dd></div>
-          <div><dt id="t-id-label">Reg. number</dt><dd id="t-id"></dd></div>
+          <div><dt>Reg. number</dt><dd id="t-id"></dd></div>
           <div><dt>Phone</dt><dd id="t-phone"></dd></div>
           <div><dt>Email</dt><dd id="t-email"></dd></div>
         </dl>
@@ -279,9 +255,8 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
     </article>
     <div class="ticket-actions">
       <button class="btn" type="button" id="download">Save ticket</button>
-      <button class="btn wa" type="button" id="whatsapp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>WhatsApp</button>
+      <a class="btn ig" href="https://www.instagram.com/tedxaastmt/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram</a>
       <button class="btn ghost wide" type="button" id="print">Print</button>
-      <a class="btn ghost wide" href="https://www.instagram.com/tedxaastmt/" target="_blank" rel="noopener noreferrer">Follow our Instagram page</a>
     </div>
     <button class="again" type="button" id="again">Register someone else</button>
   </section>
@@ -303,7 +278,7 @@ main{display:block!important;padding:0!important}.thanks{display:block!important
 <script>
 /* ===== CONFIG ===== */
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZaoydVsogiTTrNux5oIrmfFOSq_ryBj0cm9-fhjCzOXEzUD_1PmplpVs7PwvUi-cC/exec";
-const TIMEOUT_MS = 60000, MAX_SIDE = 1600, KEY = "tedxaastmt-crossroads-ticket";
+const TIMEOUT_MS = 30000, KEY = "tedxaastmt-crossroads-ticket";
 const EVENT = { dateShort: "Tue, 15 Dec 2026", time: "11:30 AM", location: "AASTMT AbuQir", venue: "VIP Restaurant" };
 
 /* ===== HELPERS ===== */
@@ -363,10 +338,6 @@ const fields = {
     if (studentValue() !== "yes") return "";
     return /^\d{9}$/.test(v) ? "" : "Registration number must be exactly 9 digits.";
   } },
-  occupation: { el: $("occupation"), err: $("occupation-err"), check(v) {
-    if (studentValue() !== "no") return "";
-    return v.length >= 2 ? "" : "Please tell us what you work as or where you graduated from.";
-  } },
   phone: { el: $("phone"), err: $("phone-err"), check(v) {
     return normalizePhone(v) ? "" : "Please enter a valid phone number, e.g. 01012345678.";
   } },
@@ -375,7 +346,10 @@ const fields = {
   } }
 };
 const validate = (f) => setError(f.el, f.err, f.check(f.el.value.trim()));
-const validateStudent = () => setError($("student-field"), $("student-err"), studentValue() ? "" : "Please choose Yes or No.");
+const validateStudent = () => {
+  const v = studentValue();
+  return setError($("student-field"), $("student-err"), !v ? "Please choose Yes or No." : v === "no" ? "Registration is only for AAST students." : "");
+};
 
 Object.values(fields).forEach((f) => {
   f.el.addEventListener("blur", () => validate(f));
@@ -388,68 +362,13 @@ function updateSections() {
   const v = studentValue();
   $("student-yes").hidden = v !== "yes";
   $("student-no").hidden = v !== "no";
+  $("rest").hidden = v === "no";
 }
 form.querySelectorAll('input[name="student"]').forEach((r) => r.addEventListener("change", () => {
   updateSections();
-  validateStudent();
-  (studentValue() === "yes" ? fields.regno : fields.occupation).el.focus();
+  setError($("student-field"), $("student-err"), "");
+  if (studentValue() === "yes") fields.regno.el.focus();
 }));
-
-/* ===== ID PHOTOS ===== */
-const images = { front: "", back: "" };
-let processing = 0;
-
-function loadImage(src) {
-  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-}
-/* Resize + re-encode as JPEG so uploads stay small */
-async function compressImage(file) {
-  if (!file.type || !file.type.startsWith("image/")) throw new Error("Not an image");
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await loadImage(url);
-    const s = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
-    const c = document.createElement("canvas");
-    c.width = Math.max(1, Math.round(img.naturalWidth * s));
-    c.height = Math.max(1, Math.round(img.naturalHeight * s));
-    const g = c.getContext("2d");
-    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
-    g.drawImage(img, 0, 0, c.width, c.height);
-    return c.toDataURL("image/jpeg", 0.82);
-  } finally { URL.revokeObjectURL(url); }
-}
-function clearImage(side) {
-  images[side] = "";
-  $("preview-" + side).hidden = true;
-  $("preview-" + side).removeAttribute("src");
-  $("tile-" + side).classList.remove("has-img");
-}
-function validateIds() {
-  let m = "";
-  if (studentValue() === "no") {
-    if (processing) m = "Your photos are still processing. Give it a second.";
-    else if (!images.front || !images.back) m = "Please add photos of the front and back of your ID.";
-  }
-  return setError($("uploads"), $("ids-err"), m);
-}
-["front", "back"].forEach((side) => {
-  const input = $("id-" + side), tile = $("tile-" + side), preview = $("preview-" + side);
-  input.addEventListener("change", async () => {
-    const file = input.files && input.files[0];
-    if (!file) return;
-    processing++;
-    tile.classList.add("busy");
-    try {
-      const d = await compressImage(file);
-      images[side] = d; preview.src = d; preview.hidden = false;
-      tile.classList.add("has-img");
-      if ($("uploads").getAttribute("aria-invalid") === "true") validateIds();
-    } catch (e) {
-      clearImage(side);
-      setError($("uploads"), $("ids-err"), "We couldn't read that photo. Please try a JPG or PNG image.");
-    } finally { processing--; tile.classList.remove("busy"); input.value = ""; }
-  });
-});
 
 /* ===== QR + TICKET ===== */
 function ticketQrUrl(id) {
@@ -476,17 +395,14 @@ function showTicket(t, mode, emailed) {
     again: "You're already registered, so here's your ticket again.",
     saved: "Show the QR code at the entrance."
   };
-  const isStudent = t.type === "AAST student";
   $("thanks-title").textContent = titles[mode] || titles.new;
   let text = texts[mode] || texts.new;
   if (mode === "new") text += emailed
     ? " We also emailed it to " + t.email + " (check spam if you don't see it)."
-    : " Please save it now: you can also send it to yourself on WhatsApp.";
+    : " Please save it now.";
   $("thanks-text").textContent = text;
-  $("t-type").textContent = isStudent ? "AAST student" : "Guest";
   $("t-name").textContent = t.name;
-  $("t-id-label").textContent = isStudent ? "Reg. number" : "Ticket type";
-  $("t-id").textContent = isStudent ? t.regno : "Guest";
+  $("t-id").textContent = t.regno;
   $("t-phone").textContent = t.phone;
   $("t-email").textContent = t.email;
   $("t-code").textContent = t.id;
@@ -515,7 +431,6 @@ function drawTicket(t) {
   const DISP = '"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif';
   const BODY = '"Helvetica Neue",Helvetica,Arial,sans-serif';
   const MONO = "ui-monospace,Menlo,Consolas,monospace";
-  const isStudent = t.type === "AAST student";
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d");
   x.textBaseline = "alphabetic";
@@ -538,7 +453,7 @@ function drawTicket(t) {
 
   x.fillStyle = "#EB0028"; x.font = "800 24px " + BODY;
   if ("letterSpacing" in x) x.letterSpacing = "4px";
-  x.fillText(isStudent ? "AAST STUDENT" : "GUEST", P, 530);
+  x.fillText("AAST STUDENT", P, 530);
   if ("letterSpacing" in x) x.letterSpacing = "0px";
   x.fillStyle = "#111";
   x.fillText(fit(x, t.name, W - 2 * P, 72, 900, DISP, 36), P, 615);
@@ -546,7 +461,7 @@ function drawTicket(t) {
   const rows = [
     [["DATE", EVENT.dateShort], ["TIME", EVENT.time]],
     [["LOCATION", EVENT.location], ["VENUE", EVENT.venue]],
-    [[isStudent ? "REG. NUMBER" : "TICKET TYPE", isStudent ? t.regno : "Guest"], ["PHONE", t.phone]],
+    [["REG. NUMBER", t.regno], ["PHONE", t.phone]],
     [["EMAIL", t.email]]
   ];
   let y = 670;
@@ -602,31 +517,12 @@ async function saveTicketImage() {
 }
 $("download").addEventListener("click", saveTicketImage);
 
-/* WhatsApp: on phones, share the ticket image (pick WhatsApp, then "Message yourself").
-   Elsewhere, open WhatsApp with a message holding the ticket link, which shows the QR code. */
-async function sendWhatsApp() {
-  if (!current) return;
-  const msg = "My TEDxAASTMT CROSSROADS ticket (" + current.id + ")\n" + EVENT.dateShort + ", " + EVENT.time +
-    " · " + EVENT.venue + ", " + EVENT.location + "\nShow the QR code at the entrance: " + ticketQrUrl(current.id);
-  if (window.matchMedia("(pointer: coarse)").matches && typeof File === "function" && navigator.canShare) {
-    const blob = await new Promise((r) => drawTicket(current).toBlob(r, "image/png"));
-    const file = blob && new File([blob], "TEDxAASTMT-ticket-" + current.id + ".png", { type: "image/png" });
-    if (file && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], text: msg }); return; }
-      catch (e) { if (e && e.name === "AbortError") return; }
-    }
-  }
-  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
-}
-$("whatsapp").addEventListener("click", sendWhatsApp);
 $("print").addEventListener("click", () => window.print());
 
 $("again").addEventListener("click", () => {
   form.reset();
   Object.values(fields).forEach((f) => setError(f.el, f.err, ""));
   setError($("student-field"), $("student-err"), "");
-  setError($("uploads"), $("ids-err"), "");
-  clearImage("front"); clearImage("back");
   updateSections();
   showNotice("");
   document.body.classList.remove("done");
@@ -643,35 +539,24 @@ form.addEventListener("submit", async (e) => {
     [validate(fields.name), fields.name.el],
     [validateStudent(), form.querySelector('input[name="student"]')],
     [validate(fields.regno), fields.regno.el],
-    [validate(fields.occupation), fields.occupation.el],
-    [validateIds(), $("id-front")],
     [validate(fields.phone), fields.phone.el],
     [validate(fields.email), fields.email.el]
   ];
   const bad = checks.find(([ok]) => !ok);
   if (bad) { bad[1].focus(); return; }
 
-  const student = studentValue();
   const payload = {
     action: "register",
     name: fields.name.el.value.replace(/\s+/g, " ").trim(),
-    student,
-    /* Same answer under other names, so older backend versions also understand it */
-    is_student: student,
-    isStudent: student === "yes",
-    aast_student: student,
-    type: student === "yes" ? "AAST student" : "Guest",
-    registration_number: student === "yes" ? fields.regno.el.value.trim() : "",
-    occupation: student === "no" ? fields.occupation.el.value.trim() : "",
+    student: "yes",
+    registration_number: fields.regno.el.value.trim(),
     phone: normalizePhone(fields.phone.el.value),
-    email: fields.email.el.value.trim().toLowerCase(),
-    id_front: student === "no" ? images.front : "",
-    id_back: student === "no" ? images.back : ""
+    email: fields.email.el.value.trim().toLowerCase()
   };
 
   submitBtn.disabled = true;
   submitBtn.classList.add("loading");
-  submitBtn.textContent = student === "no" ? "Uploading photos…" : "Registering…";
+  submitBtn.textContent = "Registering…";
   showNotice("");
 
   try {
